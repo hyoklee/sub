@@ -25,6 +25,7 @@
 - [Labels and ship_info](concept-labels-and-ship-info.md) — 24,250 vs 50,521 at 1 km (paper 22,347); type and size quality
 - [Frequency bands](concept-frequency-bands.md) — Eq. 1 = fbands.csv; 4–96.95 Hz; notch 47.58–52.21 Hz
 - [XGBoost baseline](concept-xgboost-baseline.md) — Table 3 reproduced; below-1 km MAE needs a proximity-restricted model
+- [Hormuz transfer](concept-hormuz-transfer.md) — could this approach count ships in the Strait of Hormuz? Not as published; what a version there would need
 
 ## Concepts — clio-core and agents
 

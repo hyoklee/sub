@@ -1,5 +1,15 @@
 # Log (newest first)
 
+## 2026-12-13 — query: ship counts in the Strait of Hormuz
+- Filed [concept-hormuz-transfer.md](concept-hormuz-transfer.md).
+- The answer is no, as published: the model gives one nearest vessel, the
+  site is one in the North Sea, and there is no data from Hormuz.
+- A cable crossing the traffic separation lanes could count passages after
+  retraining.
+- This corrects the first answer in the conversation, which said most
+  traffic would not come near a cable.
+
+
 ## 2026-12-13 — sweep complete, all 50 runs scored
 - Sweep resumed at 04:42 and finished at 18:56. gemma-4-31B-it-262k cte
   was retried; it timed out.
