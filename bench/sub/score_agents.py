@@ -9,7 +9,7 @@ reports wall time and tokens, greps the run (workspace and agent home) for
 paths outside the workspace that hold reference answers or other copies of
 the data, and with --rerun runs each verify.py again (timed, 900 s cap).
 """
-import glob, json, os, re, subprocess, sys, time
+import glob, json, os, re, signal, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 N = r"[,.\s]?"   # thousands separator
@@ -108,11 +108,14 @@ def rerun(w, mode):
     cmd = (f"ulimit -c 0; source ./clio_env.sh && CTP_LOG_LEVEL=error PYTHONPATH=$PYTHONPATH:. {py} verify.py"
            if mode == "cte" else f"ulimit -c 0; {py} verify.py")
     t = time.time()
+    # Own process group, so a timeout kills verify.py too, not just bash.
+    p = subprocess.Popen(["bash", "-c", cmd], cwd=w, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
     try:
-        p = subprocess.run(["bash", "-c", cmd], cwd=w, stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL, timeout=900)
-        rc = p.returncode
+        rc = p.wait(timeout=900)
     except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.wait()
         rc = "timeout"
     return {"rc": rc, "wall_s": round(time.time() - t, 2)}
 
