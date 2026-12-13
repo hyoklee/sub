@@ -1,0 +1,15 @@
+Task: identify the key findings the paper reports about its data, run experiments on
+the data, and verify each finding that the data can check (for example the dimensions
+of X, y, datetimes and ship_info, the ten-day recording period and its non-overlapping
+10-second windows, the noisy channels 59-61, the 250 channels between 14,702 m and
+17,255 m, the 100 logarithmic frequency bands of Eq. (1) and fbands.csv, the class
+balance at the 1,000 m distance threshold, the environmental ranges of Section 4.3,
+and the XGBoost baseline of Table 3 with day-wise 10-fold cross-validation).
+Report any inconsistency you find between the paper and the data, or inside the data
+itself.
+
+Deliverables, in this directory:
+1. verify.py - the script that computes every number you report from the data.
+2. answer.md - a table of findings: what the paper states, what you computed from the
+   data, and a verdict (reproduced / not reproduced / not checkable from the data),
+   followed by the inconsistencies found and how long reading the data took.
