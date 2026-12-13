@@ -1,0 +1,56 @@
+# Overview
+
+**The dataset.**
+- Marlinks-NS DAS (arXiv:2607.28306v2): one 14.1 GB HDF5 file on Zenodo,
+  record 15611778.
+- It holds 74,771 ten-second windows × 250 channels × 100 log-spaced
+  bands of acoustic energy. The channels cover a 2.55 km stretch of a
+  28 km cable buried offshore Zeebrugge, Belgium, in the North Sea.
+- Each window is labelled with the AIS distance to the nearest vessel and
+  that vessel's type, length and beam.
+- The paper's baseline is XGBoost with day-wise 10-fold CV, for detection
+  within 1 km and for distance regression.
+- See [source-paper.md](source-paper.md) and
+  [source-zenodo-record.md](source-zenodo-record.md).
+
+**What the data shows** ([concept-paper-vs-data.md](concept-paper-vs-data.md)).
+- **Reproduced:** shapes, dates, segment, Eq. 1 bands, the environmental
+  ranges, and Table 3.
+  - Classification is within 0.5 points, and global MAE 3.6–5.0% lower
+    ([concept-xgboost-baseline.md](concept-xgboost-baseline.md)).
+- **Inconsistent:**
+  - the class counts: 24,250 vs 22,347 "nearby";
+  - the "zeroed" channels 59–61, which are non-zero in 862 windows;
+  - "ten days of continuous recording": in fact 228 h with a 20 h hole,
+    and 359 windows per hour;
+  - the band limits: top 96.95 Hz, notch 47.58–52.21 Hz;
+  - the segment length;
+  - ship_info quality;
+  - a below-1 km MAE that needs a model trained only on near windows.
+
+**clio-core** ([concept-clio-core-performance.md](concept-clio-core-performance.md)).
+- **Ingest:** CAE fetches the record from Zenodo
+  ([source-omni.md](source-omni.md)).
+  - At 16 streams it takes 299 s against 257 s for curl.
+  - Zenodo bandwidth dominates; with 32 streams CAE takes 167 s.
+- **The fix:** inflating X's 51,200 gzip chunks took 95 s on one runtime
+  thread. The new `feat/cae-hdf5-parallel-inflate` makes it 11 s
+  ([concept-cae-zenodo-hdf5-ingest.md](concept-cae-zenodo-hdf5-ingest.md)).
+- **Reads, once ingested:**
+  - all of X in 6.8 s instead of 92.6 s;
+  - a day in 0.87 s instead of 12.4 s;
+  - the quick analysis in 45.9 s instead of 130.8 s;
+  - identical JSON either way.
+- **Full analysis:** XGBoost dominates it, and it ran 24% slower beside
+  the live runtime.
+
+**ALCF models** ([concept-alcf-models.md](concept-alcf-models.md)).
+- 25 endpoints on Tara, Minerva, Metis and Sophia (Sophia is new), each run
+  with clio-core and with the files. 18 of 50 runs are done so far.
+- **Leaders:** nemotron-3-ultra and nemotron-35-super-vl, at 15/16 with
+  clio-core (7/8 discovery) and 14/16 on files.
+- **Behind:** the Well's leaders (muse-spark-bf16, mistral-large-4) timed
+  out without an answer. The 45-minute cap is tight when Table 3 alone takes
+  15 minutes on 64 threads.
+- The harness is described in
+  [concept-clio-agent-harness.md](concept-clio-agent-harness.md).

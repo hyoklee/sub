@@ -1,0 +1,69 @@
+# Log (newest first)
+
+## 2026-12-13 — partial agent sweep scored; wiki written
+- The sweep was paused after 18 of 50 runs, all Tara, from 06:28 to 15:04
+  on 2026-12-11, to write this wiki.
+  - The pause is needed because runs lock `wiki/`, `doc/` and `results/`.
+  - The remaining 32 runs resume with `sweep.sh`, which skips runs that
+    have a `meta.json`.
+  - That includes `cte_tara_google_gemma-4-31B-it-262k`, whose preflight
+    got no manifest rows within the timeout.
+- Scored with `score_agents.py --rerun` → `bench/sub/results/agents.json`
+  and `agents.md`; see [concept-alcf-models.md](concept-alcf-models.md).
+- Wrote [concept-clio-core-performance.md](concept-clio-core-performance.md),
+  [concept-alcf-models.md](concept-alcf-models.md),
+  [overview.md](overview.md) and
+  [../doc/20261211_sub_clio_cae_alcf_models.md](../doc/20261211_sub_clio_cae_alcf_models.md).
+
+## 2026-12-11 — timing, gateway outage, sweep start
+- From 03:41 to 04:51 the ALCF gateway returned HTTP 500 from
+  Cloudflare/nginx for every request body above about 8–10 KB, on Tara,
+  Minerva and Sophia. No proxy was involved. It recovered at 05:01. Every
+  clio-agent request is at least 30k tokens, so nothing could run until
+  then.
+- `perf_ingest.sh 3`:
+  - curl 256.9 s;
+  - CAE 16 streams 299.5 s;
+  - CAE 32 streams 166.5 s;
+  - one 32-stream rep hung in the runtime after the inflate finished
+    (51 min; killed).
+- `perf_access.sh 5`:
+  - full X 92.6 s (h5py) vs 6.8 s (CTE);
+  - quick analysis 130.8 s vs 45.9 s;
+  - JSON identical 6/6;
+  - full analysis 1,112 s vs 1,244 s, because XGBoost slows beside the
+    runtime.
+- Reference JSON regenerated with `noisy_nonzero_runs` and
+  `one_window_drops_*`.
+- Agent sweep started at 06:28. Its first launch failed instantly, before
+  any run: the wrapper's `B` variable was overwritten by `clio_env.sh`.
+
+## 2026-12-10/11 — clio-core fix
+- HDF5 assimilation of X took 92.7–96.1 s: one thread inflating 51,200
+  gzip chunks inside a runtime worker.
+- `feat/cae-hdf5-parallel-inflate` (hyoklee/core 1a8424fbd, deb1ab5e0):
+  - reads the chunks with `H5Dchunk_iter` + `pread`;
+  - inflates them on 16 threads (10.7 s);
+  - falls back to `H5Dread` for anything else;
+  - adds a unit test with shuffle+deflate and deflate-only edge chunks;
+  - 15/15 CAE HDF5 and Dataverse tests pass.
+- Merged into `sub/dev-hdf5` (c09dc9aa8) and pushed.
+
+## 2026-12-10 — paper vs data
+- Downloaded Zenodo 15611778 (14.1 GB, md5 OK) and wrote
+  `src/ref/sub_verify.py`.
+- Table 3 reproduces within 0.5 points.
+- Nine inconsistencies; see [concept-paper-vs-data.md](concept-paper-vs-data.md).
+- Committed `feat(omni)` f4a866d and `feat(ref)` c636a08.
+
+## 2026-12-10 — setup
+- Repo turned into an LLM wiki following [well](https://github.com/hyoklee/well).
+- clio-agent `develop` fast-forwarded to 1e4ae515d (0.9.7.5).
+- clio-core rebuilt from `dev` 6f67feeb9 with the Well's three open fork
+  branches. `fix/cae-hdf5-strings` is upstream as #1504.
+- ALCF model list checked (docs.alcf.anl.gov, models page updated
+  2026-12-09):
+  - Minerva now serves ergo, inkling-2-small and muse-spark-bf16;
+  - seven Sophia chat models with tool calling and ≥64k context were
+    added. Three were cold or not ready when probed and run last;
+  - 25 endpoints in all.

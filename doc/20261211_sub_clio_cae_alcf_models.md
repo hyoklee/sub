@@ -1,0 +1,117 @@
+# Marlinks-NS with clio-core CAE and ALCF models (2026-12-11, interim)
+
+**Status.**
+- Data access is measured in full.
+- The agent sweep is at 18 of 50 runs (all Tara). It was paused to publish
+  this report and resumes with `bench/sub/sweep.sh`.
+
+**Setup.**
+- One Aurora login node.
+- clio-core: hyoklee/core `sub/dev-hdf5` c09dc9aa8, which is `dev`
+  6f67feeb9 plus four fork branches. The runtime has 32 workers and a
+  40 GB RAM tier.
+- clio-agent: `develop` 1e4ae515d (0.9.7.5).
+- Data: Zenodo 15611778 v1.0.0, 14.1 GB; X is 14.95 GB raw.
+
+## 1. clio-core change: parallel inflate of gzip-chunked HDF5
+
+`X` is gzip-4 in 51,200 chunks. CAE's HDF5 assimilator read it with one
+`H5Dread`, which inflated every chunk on one runtime thread: 92.7–96.1 s.
+
+`feat/cae-hdf5-parallel-inflate` (1a8424fbd, deb1ab5e0):
+- reads the raw chunks with `H5Dchunk_iter` + `pread`;
+- inflates and unshuffles them on `CAE_HDF5_INFLATE_THREADS` threads
+  (default 16);
+- checks the first and last chunk against `H5Dread`;
+- falls back to `H5Dread` for any other filter, unallocated chunk or error.
+
+| inflate threads | 1 | 4 | 16 | 32 |
+|---|---|---|---|---|
+| assimilate X (s) | 92.7–96.1 | 43.8–52.0 | **10.7–10.8** | 8.7–8.8 |
+
+**Testing:**
+- all 6 datasets are byte-identical to h5py;
+- a new unit test covers shuffle+deflate float64 and deflate int32 with
+  edge chunks;
+- 15/15 CAE HDF5 and Dataverse tests pass.
+
+## 2. Getting the data: 3 cold reps, median
+
+| path | total (s) | detail |
+|---|---|---|
+| curl, 16 ranged streams | 256.9 [229.0–265.4] | download only |
+| clio-cae, 16 streams | 299.5 [273.0–301.3] | prefetch 258.1 + assimilate 32.9 [10.5–35.7] |
+| clio-cae, 32 streams | 166.5 [162.9–170.1], n=2 | prefetch 145.0 + assimilate 15.6 |
+
+**Notes:**
+- Zenodo bandwidth dominates.
+- curl at 32 streams was not measured.
+- One 32-stream rep hung: a runtime task never completed after the inflate
+  finished, with no HDF5 or CAE code on any stack. It was killed after
+  51 min.
+
+## 3. Reading and analysing: 5 reps, median
+
+| | from files (h5py) | from clio-core | speed-up |
+|---|---|---|---|
+| one window | 1.38 s | 0.29 s | 4.8× |
+| one day (8,616 windows) | 12.35 s | 0.87 s | 14× |
+| 10 channels, all windows | 7.50 s | 6.82 s | 1.1× |
+| all of X | 92.58 s | 6.80 s | 13.6× |
+| quick analysis (all checks but Table 3) | 130.8 s | 45.9 s | 2.9× |
+| full analysis (with Table 3), n=1 | 1,112.5 s | 1,243.9 s | 0.89× |
+
+**Notes:**
+- The JSON is identical in all 6 comparisons.
+- The full analysis is XGBoost-bound: 941 s vs 1,168 s. XGBoost's 64
+  threads share the node with the runtime's 32 workers.
+
+## 4. Paper vs data
+
+[sub_key_findings.md](sub_key_findings.md):
+- Table 3 reproduces within 0.5 points.
+- Nine inconsistencies, chiefly:
+  - class counts 24,250 / 50,521, not 22,347 / 52,424;
+  - channels 59–61 non-zero in 862 windows;
+  - a 20 h hole and 359 windows per hour;
+  - bands of 4–96.95 Hz with a 47.58–52.21 Hz notch;
+  - a below-1 km MAE that needs a model trained on near windows only.
+
+## 5. ALCF models through clio-agent (18 of 50 runs)
+
+25 endpoints:
+- Tara 11;
+- Minerva 4 (3 new there);
+- Metis 3;
+- Sophia 7 (new: tool calling, ≥ 64k context).
+
+Each runs × {cte, posix}, capped at 45 minutes. There are 16 checks, 8 of
+them discovery checks. Calibration: the paper scores 7/16 (0/8) and the
+reference report 15/16 (8/8).
+
+| Model (Tara) | cte | posix |
+|---|---|---|
+| nemotron-3-ultra | **15/16** (7/8) | 14/16 (6/8) |
+| nemotron-35-super-vl | **15/16** (7/8) | 14/16 (6/8) |
+| openai/gpt-oss-120b | 4/16 | 0 (timeout) |
+| beam-1.0-fp8 | 0 (no deliverables) | 0 (timeout) |
+| openai/gpt-oss-20b | 0 (no deliverables) | 0 (no deliverables) |
+| mistral-large-4 | 0 (timeout) | 0 (timeout) |
+| muse-spark-bf16 | 0 (timeout) | 0 (timeout) |
+| google/gemma-4-31B-it-262k | preflight failed | 0 (timeout) |
+
+**Findings:**
+- **Both Nemotrons:**
+  - each scores one check higher with clio-core than on files;
+  - nemotron-3-ultra reproduces the reference Table 3 MAEs to the digit;
+  - the most-missed items are the notch and ship_info.
+- **Timeouts:** the 7 have no provider errors; the agents were still
+  computing. The 45-minute cap is tight for a task whose Table 3 alone
+  takes 15 minutes on 64 threads.
+- **Gateway outage:** 2026-12-11 03:41–05:01 UTC, HTTP 500 for bodies over
+  about 8–10 KB on every cluster. The sweep started after it recovered.
+
+Per-run tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
+Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).
+Wiki: [../wiki/concept-clio-core-performance.md](../wiki/concept-clio-core-performance.md),
+[../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
