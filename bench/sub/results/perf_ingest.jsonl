@@ -1,0 +1,9 @@
+{"mode":"curl","rep":1,"get_s":256.935,"bytes":14116023178}
+{"mode":"cae","rep":1,"get_s":299.481,"transfers":4,"prefetch":"prefetched 4 of 4 web sources with 4 jobs in 260.9 s","hdf5":"assimilate 32872.5 ms"}
+{"mode":"cae_s32","rep":1,"get_s":170.101,"transfers":4,"prefetch":"prefetched 4 of 4 web sources with 4 jobs in 144.4 s","hdf5":"assimilate 19618.1 ms"}
+{"mode":"cae_s32","rep":2,"get_s":3060.74,"transfers":0,"prefetch":"prefetched 4 of 4 web sources with 4 jobs in 142.6 s","hdf5":""}
+{"mode":"curl","rep":2,"get_s":228.957,"bytes":14116023178}
+{"mode":"cae","rep":2,"get_s":273.005,"transfers":4,"prefetch":"prefetched 4 of 4 web sources with 4 jobs in 257.7 s","hdf5":"assimilate 10526.0 ms"}
+{"mode":"cae","rep":3,"get_s":301.28,"transfers":4,"prefetch":"prefetched 4 of 4 web sources with 4 jobs in 258.1 s","hdf5":"assimilate 35699.1 ms"}
+{"mode":"cae_s32","rep":3,"get_s":162.925,"transfers":4,"prefetch":"prefetched 4 of 4 web sources with 4 jobs in 145.5 s","hdf5":"assimilate 11657.9 ms"}
+{"mode":"curl","rep":3,"get_s":265.423,"bytes":14116023178}

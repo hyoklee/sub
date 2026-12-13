@@ -1,0 +1,28 @@
+{"mode":"patterns_posix","rep":1,"s":{"window": 1.527, "hour": 1.134, "day": 12.772, "channels": 8.133, "full": 90.558}}
+{"mode":"quick_posix","rep":1,"analysis_s":139.441,"inner":{"read_s": 99.39, "checks_s": 26.73, "xgb_s": 0.0}}
+{"mode":"patterns_cte","rep":1,"s":{"window": 0.425, "hour": 0.142, "day": 0.868, "channels": 6.82, "full": 6.537}}
+{"mode":"quick_cte","rep":1,"analysis_s":45.872,"inner":{"read_s": 6.85, "checks_s": 29.78, "xgb_s": 0.0}}
+{"mode":"check_quick","rep":1,"identical":true}
+{"mode":"patterns_posix","rep":2,"s":{"window": 1.148, "hour": 1.135, "day": 11.149, "channels": 5.902, "full": 93.698}}
+{"mode":"quick_posix","rep":2,"analysis_s":125.849,"inner":{"read_s": 87.83, "checks_s": 25.24, "xgb_s": 0.0}}
+{"mode":"patterns_cte","rep":2,"s":{"window": 0.24, "hour": 0.143, "day": 0.832, "channels": 6.675, "full": 6.801}}
+{"mode":"quick_cte","rep":2,"analysis_s":32.443,"inner":{"read_s": 6.53, "checks_s": 25.11, "xgb_s": 0.0}}
+{"mode":"check_quick","rep":2,"identical":true}
+{"mode":"patterns_posix","rep":3,"s":{"window": 1.076, "hour": 1.128, "day": 11.219, "channels": 4.91, "full": 103.795}}
+{"mode":"quick_posix","rep":3,"analysis_s":127.288,"inner":{"read_s": 82.19, "checks_s": 41.34, "xgb_s": 0.0}}
+{"mode":"patterns_cte","rep":3,"s":{"window": 0.237, "hour": 0.137, "day": 0.889, "channels": 6.816, "full": 6.756}}
+{"mode":"quick_cte","rep":3,"analysis_s":43.378,"inner":{"read_s": 6.48, "checks_s": 25.09, "xgb_s": 0.0}}
+{"mode":"check_quick","rep":3,"identical":true}
+{"mode":"patterns_posix","rep":4,"s":{"window": 1.381, "hour": 1.133, "day": 12.353, "channels": 7.5, "full": 92.583}}
+{"mode":"quick_posix","rep":4,"analysis_s":130.766,"inner":{"read_s": 89.84, "checks_s": 25.48, "xgb_s": 0.0}}
+{"mode":"patterns_cte","rep":4,"s":{"window": 0.292, "hour": 0.137, "day": 0.847, "channels": 11.517, "full": 7.044}}
+{"mode":"quick_cte","rep":4,"analysis_s":61.855,"inner":{"read_s": 7.04, "checks_s": 41.88, "xgb_s": 0.0}}
+{"mode":"check_quick","rep":4,"identical":true}
+{"mode":"patterns_posix","rep":5,"s":{"window": 1.775, "hour": 1.17, "day": 12.661, "channels": 7.852, "full": 88.086}}
+{"mode":"quick_posix","rep":5,"analysis_s":138.872,"inner":{"read_s": 99.47, "checks_s": 35.52, "xgb_s": 0.0}}
+{"mode":"patterns_cte","rep":5,"s":{"window": 0.432, "hour": 0.147, "day": 0.87, "channels": 8.995, "full": 7.821}}
+{"mode":"quick_cte","rep":5,"analysis_s":54.876,"inner":{"read_s": 6.88, "checks_s": 34.06, "xgb_s": 0.0}}
+{"mode":"check_quick","rep":5,"identical":true}
+{"mode":"full_posix","analysis_s":1112.476,"inner":{"read_s": 94.74, "checks_s": 30.32, "xgb_s": 940.9}}
+{"mode":"full_cte","analysis_s":1243.925,"inner":{"read_s": 7.39, "checks_s": 29.28, "xgb_s": 1167.5}}
+{"mode":"check_full","identical":true}

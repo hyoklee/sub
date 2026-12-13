@@ -62,7 +62,32 @@
   "noisy_nonzero_windows": 862,
   "noisy_nonzero_median_spacing": 1,
   "noisy_to_neighbour_energy": 1.0004,
-  "all_zero_windows": 0
+  "all_zero_windows": 0,
+  "noisy_nonzero_runs": {
+   "isolated": 161,
+   "long_runs": [
+    {
+     "start": "2023-06-16 03:21:18+00:00",
+     "windows": 272
+    },
+    {
+     "start": "2023-06-16 07:51:58+00:00",
+     "windows": 87
+    },
+    {
+     "start": "2023-06-17 07:01:48+00:00",
+     "windows": 29
+    },
+    {
+     "start": "2023-06-18 10:16:58+00:00",
+     "windows": 298
+    },
+    {
+     "start": "2023-06-21 06:04:18+00:00",
+     "windows": 13
+    }
+   ]
+  }
  },
  "geometry": {
   "from_m": 14702.4,
@@ -91,6 +116,11 @@
   },
   "steps_not_10s": 463,
   "missing_windows": 7419,
+  "one_window_drops_minute": {
+   "6": 139,
+   "9": 68
+  },
+  "one_window_drops_cross_hour": 0,
   "longest_gap": {
    "after": "2023-06-21 21:06:18+00:00",
    "seconds": 72082,
@@ -117,6 +147,12 @@
    "4": 24465,
    "7": 938,
    "8": 49008
+  },
+  "windows_per_hour": {
+   "359": 207,
+   "38": 1,
+   "310": 1,
+   "110": 1
   }
  },
  "labels": {
@@ -722,8 +758,8 @@
   }
  },
  "timings": {
-  "read_s": 6.68,
-  "checks_s": 24.46,
-  "xgb_s": 940.02
+  "read_s": 7.39,
+  "checks_s": 29.28,
+  "xgb_s": 1167.5
  }
 }

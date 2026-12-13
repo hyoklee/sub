@@ -1,0 +1,8 @@
+{"threads":1,"rep":1,"assimilate_ms":96132.6,"clio_cae_s":105.33}
+{"threads":4,"rep":1,"assimilate_ms":43804.3,"clio_cae_s":50.2}
+{"threads":16,"rep":1,"assimilate_ms":10815.3,"clio_cae_s":17.23}
+{"threads":32,"rep":1,"assimilate_ms":8720.2,"clio_cae_s":14.99}
+{"threads":1,"rep":2,"assimilate_ms":92713.5,"clio_cae_s":100.1}
+{"threads":4,"rep":2,"assimilate_ms":51966.8,"clio_cae_s":58.45}
+{"threads":16,"rep":2,"assimilate_ms":10710.8,"clio_cae_s":17.07}
+{"threads":32,"rep":2,"assimilate_ms":8793.0,"clio_cae_s":15.18}
