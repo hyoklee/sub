@@ -1,5 +1,20 @@
 # Log (newest first)
 
+## 2026-12-13 — sweep complete, all 50 runs scored
+- Sweep resumed at 04:42 and finished at 18:56. gemma-4-31B-it-262k cte
+  was retried; it timed out.
+- `score_agents.py` left orphaned `verify.py` processes when a re-run hit
+  its 15-min limit: four used about 90 cores. Fixed to run each re-run in
+  its own process group and kill the group, then re-scored.
+- **Results:** 13 of 50 runs scored.
+  - **Best:** muse-spark-bf16 on Minerva, cte, 16/16 (8/8), written just
+    before its 45-min cut-off.
+  - **By mode:** cte 82 points vs posix 57.
+  - **Failures:** 19 timeouts, 8 × HTTP 503 (Sophia not ready, Minerva not
+    live), and Metis Mistral-Large-3 over 32k.
+  - See [concept-alcf-models.md](concept-alcf-models.md).
+
+
 ## 2026-12-13 — partial agent sweep scored; wiki written
 - The sweep was paused after 18 of 50 runs, all Tara, from 06:28 to 15:04
   on 2026-12-11, to write this wiki.

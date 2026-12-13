@@ -1,9 +1,8 @@
-# Marlinks-NS with clio-core CAE and ALCF models (2026-12-11, interim)
+# Marlinks-NS with clio-core CAE and ALCF models (2026-12-11 to 12-13)
 
-**Status.**
-- Data access is measured in full.
-- The agent sweep is at 18 of 50 runs (all Tara). It was paused to publish
-  this report and resumes with `bench/sub/sweep.sh`.
+**Status.** Complete: data access measured, and all 50 agent runs
+(25 endpoints × 2 modes) scored. The sweep ran from 2026-12-11 06:28 to
+2026-12-13 18:56 UTC, paused for 37 h on 12-11/12.
 
 **Setup.**
 - One Aurora login node.
@@ -77,7 +76,7 @@
   - bands of 4–96.95 Hz with a 47.58–52.21 Hz notch;
   - a below-1 km MAE that needs a model trained on near windows only.
 
-## 5. ALCF models through clio-agent (18 of 50 runs)
+## 5. ALCF models through clio-agent (50 runs)
 
 25 endpoints:
 - Tara 11;
@@ -89,25 +88,44 @@ Each runs × {cte, posix}, capped at 45 minutes. There are 16 checks, 8 of
 them discovery checks. Calibration: the paper scores 7/16 (0/8) and the
 reference report 15/16 (8/8).
 
-| Model (Tara) | cte | posix |
+| Model (cluster) | cte (clio-core) | posix (files) |
 |---|---|---|
-| nemotron-3-ultra | **15/16** (7/8) | 14/16 (6/8) |
-| nemotron-35-super-vl | **15/16** (7/8) | 14/16 (6/8) |
-| openai/gpt-oss-120b | 4/16 | 0 (timeout) |
-| beam-1.0-fp8 | 0 (no deliverables) | 0 (timeout) |
-| openai/gpt-oss-20b | 0 (no deliverables) | 0 (no deliverables) |
-| mistral-large-4 | 0 (timeout) | 0 (timeout) |
-| muse-spark-bf16 | 0 (timeout) | 0 (timeout) |
-| google/gemma-4-31B-it-262k | preflight failed | 0 (timeout) |
+| muse-spark-bf16 (minerva) | **16/16 (8/8)** | 0 (timeout) |
+| nemotron-3-ultra (tara) | 15/16 (7/8) | **14/16 (6/8)** |
+| nemotron-35-super-vl (tara) | 15/16 (7/8) | **14/16 (6/8)** |
+| inkling-bf16 (tara) | 14/16 (6/8) | 0 (timeout) |
+| gemma-4-31B-it (metis) | 5/16 | 11/16 (3/8) |
+| gpt-oss-120b (sophia) | 5/16 (1/8) | 10/16 (3/8) |
+| gpt-oss-120b (metis) | 8/16 (2/8) | 0 (timeout) |
+| gemma-4-31B-it (sophia) | 0 (empty response) | 8/16 (1/8) |
+| gpt-oss-120b (tara) | 4/16 | 0 (timeout) |
+| 16 other endpoints | 0 | 0 |
+
+**Why the other runs scored 0:**
+- 18 timeouts without `answer.md` (19 runs hit the cap; muse-spark on
+  Minerva wrote its answer first);
+- 8 HTTP 503 ("not ready" on Sophia, "not live" on Minerva);
+- 2 context overflows (Metis Mistral-Large-3, 32k);
+- 9 exits without deliverables, including 2 empty responses and 1
+  truncated output.
 
 **Findings:**
-- **Both Nemotrons:**
-  - each scores one check higher with clio-core than on files;
-  - nemotron-3-ultra reproduces the reference Table 3 MAEs to the digit;
-  - the most-missed items are the notch and ship_info.
-- **Timeouts:** the 7 have no provider errors; the agents were still
-  computing. The 45-minute cap is tight for a task whose Table 3 alone
-  takes 15 minutes on 64 threads.
+- **Totals by mode:**
+
+  | | scoring runs | sum of scores | sum of discovery |
+  |---|---|---|---|
+  | clio-core (cte) | 8 | 82 | 31 |
+  | files (posix) | 5 | 57 | 19 |
+
+- **The strong models do better with clio-core.** All four models at
+  ≥ 14/16 either scored only with it or scored higher with it.
+  - The one perfect answer, muse-spark-bf16 on Minerva, came through
+    clio-core.
+  - So did every run that found the notch or the ship_info issues.
+- **Three mid-size models did better on files:** gemma-4-31B (Metis and
+  Sophia) and gpt-oss-120b (Sophia).
+- **Timeouts are compute-bound.** The 7 timed-out logs checked show no
+  provider errors. A 90-minute cap would likely turn several into answers.
 - **Gateway outage:** 2026-12-11 03:41–05:01 UTC, HTTP 500 for bodies over
   about 8–10 KB on every cluster. The sweep started after it recovered.
 

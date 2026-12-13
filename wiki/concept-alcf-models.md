@@ -37,52 +37,84 @@ and docs.alcf.anl.gov (models page updated 2026-12-09).
 - Tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
   Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).
 
-## Results so far: 18 of 50 runs (Tara, 2026-12-11)
+## Results: all 50 runs (2026-12-11 to 2026-12-13)
 
-| Model (Tara) | Score cte | Score posix | Discovery cte | Discovery posix | Wall cte / posix (s) |
-|---|---|---|---|---|---|
-| nemotron-3-ultra | **15/16** | 14/16 | **7/8** | 6/8 | 2,147 / 2,703 |
-| nemotron-35-super-vl | **15/16** | 14/16 | **7/8** | 6/8 | 2,677 / 1,925 |
-| openai/gpt-oss-120b | 4/16 | 0 (timeout, verify.py only) | 0/8 | 0/8 | 145 / timeout |
-| beam-1.0-fp8 | 0 (exited, no deliverables) | 0 (timeout) | 0 | 0 | 255 / timeout |
-| openai/gpt-oss-20b | 0 (exited, no deliverables) | 0 (exited, no deliverables) | 0 | 0 | 174 / 186 |
-| mistral-large-4 | 0 (timeout) | 0 (timeout) | 0 | 0 | timeout |
-| muse-spark-bf16 | 0 (timeout) | 0 (timeout) | 0 | 0 | timeout |
-| google/gemma-4-31B-it-262k | not run: preflight got no manifest rows | 0 (timeout) | – | 0 | – / timeout |
+Runs that scored above zero, best first (scores x/16, discovery /8 in
+parentheses):
+
+| Model (cluster) | cte (clio-core) | posix (files) | Wall cte / posix (s) |
+|---|---|---|---|
+| muse-spark-bf16 (minerva) | **16/16 (8/8)**, timeout with answer written | 0 (timeout) | 2,714 / 2,712 |
+| nemotron-3-ultra (tara) | 15/16 (7/8) | **14/16 (6/8)** | 2,147 / 2,703 |
+| nemotron-35-super-vl (tara) | 15/16 (7/8) | **14/16 (6/8)** | 2,677 / 1,925 |
+| inkling-bf16 (tara) | 14/16 (6/8) | 0 (timeout) | 2,524 / 2,714 |
+| gemma-4-31B-it (metis) | 5/16 (0/8) | 11/16 (3/8) | 931 / 2,439 |
+| gpt-oss-120b (sophia) | 5/16 (1/8) | 10/16 (3/8) | 1,002 / 999 |
+| gpt-oss-120b (metis) | 8/16 (2/8) | 0 (timeout) | 1,025 / 2,713 |
+| google/gemma-4-31B-it (sophia) | 0 (empty response) | 8/16 (1/8) | 1,430 / 1,313 |
+| openai/gpt-oss-120b (tara) | 4/16 (0/8) | 0 (timeout) | 145 / 2,712 |
+
+Every other run scored 0. By cause:
+
+| Cause | Runs |
+|---|---|
+| **45-minute cap, no answer.md** | Tara: mistral-large-4 ×2, muse-spark-bf16 ×2, ergo ×2, inkling-2-small ×2, gemma-4-31B-it-262k ×2, beam-1.0-fp8 posix; Minerva: mistral-large-4-nvfp4 ×2, inkling-2-small posix |
+| **Endpoint not available (HTTP 503)** | Sophia Trinity-Large-Thinking, gemma-4-26B-A4B-it, nemotron-3-super-120b ("online but not ready", ×2 each); Minerva inkling-2-small cte, ergo cte ("not currently live") |
+| **Context window** | Metis Mistral-Large-3 ×2: clio-agent's first request is 34,128 tokens > 32,768 |
+| **Ended without deliverables** | Tara gpt-oss-20b ×2, beam-1.0-fp8 cte; Sophia gpt-oss-20b ×2, gemma-4-E4B-it ×2 (E4B said it was "still waiting" for its file reads); Minerva ergo posix (output truncated, finish_reason=length) |
+
+**Totals.**
+- **Overall:** 13 of 50 runs scored, covering 9 of 25 endpoints.
+- **By mode:**
+
+  | | scoring runs | sum of scores | sum of discovery |
+  |---|---|---|---|
+  | clio-core (cte) | 8 | 82 | 31 |
+  | files (posix) | 5 | 57 | 19 |
+
+- **Most often found:** every scoring run gets the shape, the segment,
+  channels 59–61 and the 100 bands. 11 of 13 find 24,250 / 50,521.
+- **Rarely found:**
+  - the 47.58–52.21 Hz notch: 2 of 13 (muse-spark-bf16 on Minerva,
+    nemotron-3-ultra);
+  - ship_info quality: 3 of 13 (muse-spark-bf16 on Minerva, inkling-bf16,
+    nemotron-35-super-vl);
+  - the 9/11 s steps or 8,616 per day: 6 of 13;
+  - the 96.95 Hz top edge: 6 of 13.
+  - Every run that found the notch or the ship_info issues read through
+    clio-core.
 
 **Reading this.**
-- **Both Nemotron models find almost everything.** Each found 24,250 /
-  50,521, channels 59–61 non-zero, the 20 h hole and the 2,464-window day,
-  the 9/11 s steps, and the 96.95 Hz top band.
-- **They also reproduce Table 3.** nemotron-3-ultra's global MAE (799.72 m)
-  and unrestricted below-1 km MAE (421.42 m) equal the reference to the
-  digit.
-- **What they missed:**
-  - nemotron-3-ultra missed only the ship_info quality issues in cte, and
-    also the notch in posix;
-  - nemotron-35 missed the 47.58–52.21 Hz notch in both modes, and also
-    ship_info in posix.
-- **cte vs posix:** with both modes run, each Nemotron scores one check
-  higher with clio-core (15 vs 14).
-  - The posix runs spend 90 s per full read of X.
-  - nemotron-3-ultra finished 556 s sooner with clio-core. nemotron-35
-    took 752 s longer.
-- **Timeouts (7 runs) are compute, not the gateway.**
-  - None of the 7 timed-out agent logs has a provider error. The only HTTP
-    error is a 401 from Hugging Face's model-metadata catalog.
-  - mistral-large-4 (cte) had read all of X into a 7.5 GB float32 `.npy`
-    and was starting its NC = 250 XGBoost fit when it was cut off.
-  - The reference Table 3 alone takes 940 s on 64 threads.
-- **Not the leaders here:** muse-spark-bf16 and mistral-large-4 led the
-  Well, but here they wrote nothing within 45 minutes.
-- **Quick exits:** gpt-oss-20b and beam-1.0-fp8 (cte) ended in about
-  3–4 min with rc 0 and no deliverables, despite the stop hook.
+- **The best answer came through clio-core:** muse-spark-bf16 on Minerva
+  wrote a complete answer before it was cut off at 45 minutes. It is the
+  only run to find all 8 discoveries, including the notch and the
+  "Fishing vessel" / "Fishing Vessel" split. The same model on Tara timed
+  out in both modes without an answer.
+- **Both Nemotrons** are the only models that scored in both modes. Each
+  scores one check higher with clio-core.
+- **clio-core helps the strong models.** All 4 models at ≥ 14/16 either
+  scored only with clio-core (muse-spark on Minerva, inkling-bf16) or
+  scored higher with it (both Nemotrons).
+- **Files did better for the mid-size models.** gemma-4-31B (Metis),
+  gpt-oss-120b (Sophia) and gemma-4-31B (Sophia) score better on files.
+  Why is not established; their transcripts were not compared.
+- **Re-running the agents' verify.py**, 15-minute limit: 11 of 13 scoring
+  runs re-run cleanly in 13–835 s. Two hit the limit: muse-spark on
+  Minerva (it fits Table 3) and gemma-4-31B on Sophia.
+- **Timeouts are compute, not the gateway.** None of the 7 timed-out logs
+  from the first 18 runs has a provider error. mistral-large-4 (cte) had read all of
+  X into a 7.5 GB float32 `.npy` and was starting its NC = 250 XGBoost fit
+  when it was cut off. The reference Table 3 alone takes 940 s on 64
+  threads.
 - **"Outside refs":** 3 runs show a hit for `\.claude`. It is the
   clio-agent module `clio_agent.providers.claude_code_cancel` in its own
   log, not an outside source.
+- **Sophia:** the first runs on Sophia in this series. Of 7 models, 2
+  scored and 3 were never ready.
 
-**Pending:**
-- the other 32 runs (Tara inkling ×2 and ergo, Minerva, Metis, Sophia);
-- a retry of gemma-262k cte.
+**Retry candidates:**
+- the 8 HTTP 503 runs;
+- the 19 timeouts, with a longer cap such as 90 minutes;
+- Mistral-Large-3, once clio-agent's base prompt fits in 32k.
 
 Related: [concept-clio-core-performance.md](concept-clio-core-performance.md).

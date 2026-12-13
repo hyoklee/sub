@@ -43,11 +43,14 @@ It follows the [LLM wiki pattern](llm-wiki.md) used by
     - a day in 0.87 s instead of 12.4 s;
     - the quick analysis takes 45.9 s instead of 130.8 s;
     - the output is identical.
-- **ALCF models through clio-agent** (same report; 18 of 50 runs so far):
-  - 25 endpoints on Tara, Minerva, Metis and Sophia, each run with clio-core
-    and with the files;
-  - so far nemotron-3-ultra and nemotron-35-super-vl lead with 15/16 on
-    clio-core and 14/16 on files.
+- **ALCF models through clio-agent** (same report): 25 endpoints on Tara,
+  Minerva, Metis and Sophia, each run with clio-core and with the files.
+  - **Best:** muse-spark-bf16 on Minerva, 16/16 with clio-core. Next are
+    nemotron-3-ultra and nemotron-35-super-vl (15/16 clio-core, 14/16
+    files) and inkling-bf16 (14/16 clio-core).
+  - **By mode:** clio-core runs total 82 points against 57 on files.
+  - **Zero scores:** 37 of 50 runs scored 0, from timeouts, HTTP 503 and
+    context limits.
 
 ## Layout
 

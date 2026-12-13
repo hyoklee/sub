@@ -50,5 +50,16 @@ whole cable, §4.3 hypothesis tests (hourly data withheld), and raw strain.
 
 ## Found by agents
 
-(None yet: the agent sweep is pending; see
-[concept-alcf-models.md](concept-alcf-models.md).)
+13 of 50 agent runs scored
+([concept-alcf-models.md](concept-alcf-models.md)). Independently, from the
+data:
+- I-1, class counts 24,250 / 50,521: 11 runs;
+- I-2, channels 59–61 non-zero, and I-3, the 20 h hole: 7 runs each;
+- I-4, steps or 8,616 per day, and I-5, 96.95 Hz: 6 each;
+- I-8, ship_info: 3 runs;
+- I-6, the notch: 2 runs;
+- Table 3 reproduced, not quoted: 8 runs.
+
+Only muse-spark-bf16 on Minerva (with clio-core) found all eight. The
+answers were scored by regex against this list. They were not read in
+full for findings beyond it.

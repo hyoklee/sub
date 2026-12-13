@@ -46,11 +46,19 @@
 
 **ALCF models** ([concept-alcf-models.md](concept-alcf-models.md)).
 - 25 endpoints on Tara, Minerva, Metis and Sophia (Sophia is new), each run
-  with clio-core and with the files. 18 of 50 runs are done so far.
-- **Leaders:** nemotron-3-ultra and nemotron-35-super-vl, at 15/16 with
-  clio-core (7/8 discovery) and 14/16 on files.
-- **Behind:** the Well's leaders (muse-spark-bf16, mistral-large-4) timed
-  out without an answer. The 45-minute cap is tight when Table 3 alone takes
-  15 minutes on 64 threads.
+  with clio-core and with the files: 50 runs, 13 of which scored.
+- **Leaders:**
+  - muse-spark-bf16 on Minerva: 16/16 with clio-core, the only run to find
+    all 8 discoveries;
+  - nemotron-3-ultra and nemotron-35-super-vl: 15/16 with clio-core and
+    14/16 on files;
+  - inkling-bf16: 14/16 with clio-core.
+- **By mode:** clio-core runs score 82 in total (31 discovery) against
+  57 (19) on files. Three mid-size models did better on files.
+- **Failures:**
+  - 19 runs hit the 45-minute cap; Table 3 alone takes 15 minutes on 64
+    threads;
+  - 8 met HTTP 503 endpoints;
+  - Metis Mistral-Large-3 cannot hold clio-agent's 34k-token first request.
 - The harness is described in
   [concept-clio-agent-harness.md](concept-clio-agent-harness.md).
