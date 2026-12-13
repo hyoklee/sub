@@ -1,1 +1,1 @@
-preflight:  manifest rows
+preflight: 16 manifest rows

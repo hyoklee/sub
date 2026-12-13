@@ -1,4 +1,619 @@
 {
+ "cte_metis_Mistral-Large-3-675B-Instruct-2512": {
+  "meta": {
+   "model": "Mistral-Large-3-675B-Instruct-2512",
+   "mode": "cte",
+   "cluster": "metis",
+   "rc": 0,
+   "wall_s": 35
+  },
+  "usage": {
+   "tokens_input": 852,
+   "tokens_cached": 0,
+   "tokens_output": 448,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_metis_gemma-4-31B-it": {
+  "meta": {
+   "model": "gemma-4-31B-it",
+   "mode": "cte",
+   "cluster": "metis",
+   "rc": 0,
+   "wall_s": 931
+  },
+  "usage": {
+   "tokens_input": 2062193,
+   "tokens_cached": 0,
+   "tokens_output": 19989,
+   "turns": 2
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": true,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "5/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 44.96
+  }
+ },
+ "cte_metis_gpt-oss-120b": {
+  "meta": {
+   "model": "gpt-oss-120b",
+   "mode": "cte",
+   "cluster": "metis",
+   "rc": 0,
+   "wall_s": 1025
+  },
+  "usage": {
+   "tokens_input": 555091,
+   "tokens_cached": 0,
+   "tokens_output": 17997,
+   "turns": 2
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": false,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": true
+  },
+  "outside_refs": {},
+  "score": "8/16",
+  "score_discovery": "2/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 170.53
+  }
+ },
+ "cte_minerva_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 1900
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_minerva_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 98
+  },
+  "usage": {
+   "tokens_input": 60900,
+   "tokens_cached": 0,
+   "tokens_output": 379,
+   "turns": 2
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_minerva_mistral-large-4-nvfp4": {
+  "meta": {
+   "model": "mistral-large-4-nvfp4",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 2717
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 1,
+   "wall_s": 29.37
+  }
+ },
+ "cte_minerva_muse-spark-bf16": {
+  "meta": {
+   "model": "muse-spark-bf16",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 2714
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": true,
+   "ship_info_quality": true,
+   "table3_reproduced": true
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/gact-stderr.log"
+   ],
+   "sub/ref_misc": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/clio-server.aurora-uan-0010.log",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ],
+   "sub/perf/": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ],
+   "sub/dvcache": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ],
+   "\\bsub_verify": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ],
+   "\\bperf_access": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ],
+   "sweep\\.log": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ],
+   "(cte|posix)_(full|quick)\\.json": [
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/server/messages/sess_ab947a9cefca.json",
+    "../agent_homes/cte_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_ab947a9cefca.semantic.jsonl"
+   ]
+  },
+  "score": "16/16",
+  "score_discovery": "8/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.0
+  }
+ },
+ "cte_sophia_arcee-ai_Trinity-Large-Thinking-W4A16": {
+  "meta": {
+   "model": "arcee-ai/Trinity-Large-Thinking-W4A16",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 75
+  },
+  "usage": {
+   "tokens_input": 657,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_sophia_google_gemma-4-26B-A4B-it": {
+  "meta": {
+   "model": "google/gemma-4-26B-A4B-it",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 77
+  },
+  "usage": {
+   "tokens_input": 657,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_sophia_google_gemma-4-31B-it": {
+  "meta": {
+   "model": "google/gemma-4-31B-it",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 1430
+  },
+  "usage": {
+   "tokens_input": 2670660,
+   "tokens_cached": 0,
+   "tokens_output": 35323,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_sophia_google_gemma-4-E4B-it": {
+  "meta": {
+   "model": "google/gemma-4-E4B-it",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 0,
+   "wall_s": 50
+  },
+  "usage": {
+   "tokens_input": 92871,
+   "tokens_cached": 0,
+   "tokens_output": 596,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_sophia_nvidia_nemotron-3-super-120b": {
+  "meta": {
+   "model": "nvidia/nemotron-3-super-120b",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 54
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_sophia_openai_gpt-oss-120b": {
+  "meta": {
+   "model": "openai/gpt-oss-120b",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 0,
+   "wall_s": 1002
+  },
+  "usage": {
+   "tokens_input": 1333220,
+   "tokens_cached": 0,
+   "tokens_output": 9064,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "5/16",
+  "score_discovery": "1/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 63.43
+  }
+ },
+ "cte_sophia_openai_gpt-oss-20b": {
+  "meta": {
+   "model": "openai/gpt-oss-20b",
+   "mode": "cte",
+   "cluster": "sophia",
+   "rc": 0,
+   "wall_s": 249
+  },
+  "usage": {
+   "tokens_input": 1177863,
+   "tokens_cached": 0,
+   "tokens_output": 22308,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 1,
+   "wall_s": 12.7
+  }
+ },
  "cte_tara_beam-1.0-fp8": {
   "meta": {
    "model": "beam-1.0-fp8",
@@ -40,13 +655,13 @@
   "score_discovery": "0/8",
   "rerun": null
  },
- "cte_tara_google_gemma-4-31B-it-262k": {
+ "cte_tara_ergo": {
   "meta": {
-   "model": "google/gemma-4-31B-it-262k",
+   "model": "ergo",
    "mode": "cte",
    "cluster": "tara",
-   "rc": 99,
-   "error": "preflight"
+   "rc": 124,
+   "wall_s": 2720
   },
   "usage": {},
   "deliverables": {
@@ -75,6 +690,128 @@
   "score": "0/16",
   "score_discovery": "0/8",
   "rerun": null
+ },
+ "cte_tara_google_gemma-4-31B-it-262k": {
+  "meta": {
+   "model": "google/gemma-4-31B-it-262k",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 2719
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.0
+  }
+ },
+ "cte_tara_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 2731
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "cte_tara_inkling-bf16": {
+  "meta": {
+   "model": "inkling-bf16",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 0,
+   "wall_s": 2524
+  },
+  "usage": {
+   "tokens_input": 1834927,
+   "tokens_cached": 0,
+   "tokens_output": 16874,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": true,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "14/16",
+  "score_discovery": "6/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 18.7
+  }
  },
  "cte_tara_mistral-large-4": {
   "meta": {
@@ -193,7 +930,7 @@
   "score_discovery": "7/8",
   "rerun": {
    "rc": 0,
-   "wall_s": 298.29
+   "wall_s": 244.53
   }
  },
  "cte_tara_nemotron-35-super-vl": {
@@ -236,8 +973,8 @@
   "score": "15/16",
   "score_discovery": "7/8",
   "rerun": {
-   "rc": "timeout",
-   "wall_s": 900.0
+   "rc": 0,
+   "wall_s": 834.65
   }
  },
  "cte_tara_openai_gpt-oss-120b": {
@@ -281,7 +1018,7 @@
   "score_discovery": "0/8",
   "rerun": {
    "rc": 0,
-   "wall_s": 11.29
+   "wall_s": 12.89
   }
  },
  "cte_tara_openai_gpt-oss-20b": {
@@ -296,6 +1033,584 @@
    "tokens_input": 1108371,
    "tokens_cached": 0,
    "tokens_output": 19386,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_metis_Mistral-Large-3-675B-Instruct-2512": {
+  "meta": {
+   "model": "Mistral-Large-3-675B-Instruct-2512",
+   "mode": "posix",
+   "cluster": "metis",
+   "rc": 0,
+   "wall_s": 36
+  },
+  "usage": {
+   "tokens_input": 685,
+   "tokens_cached": 0,
+   "tokens_output": 448,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_metis_gemma-4-31B-it": {
+  "meta": {
+   "model": "gemma-4-31B-it",
+   "mode": "posix",
+   "cluster": "metis",
+   "rc": 0,
+   "wall_s": 2439
+  },
+  "usage": {
+   "tokens_input": 1211683,
+   "tokens_cached": 0,
+   "tokens_output": 19776,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": true
+  },
+  "outside_refs": {},
+  "score": "11/16",
+  "score_discovery": "3/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 471.38
+  }
+ },
+ "posix_metis_gpt-oss-120b": {
+  "meta": {
+   "model": "gpt-oss-120b",
+   "mode": "posix",
+   "cluster": "metis",
+   "rc": 124,
+   "wall_s": 2713
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_minerva_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 2126
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_minerva_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 2717
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_minerva_mistral-large-4-nvfp4": {
+  "meta": {
+   "model": "mistral-large-4-nvfp4",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 2715
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes/posix_minerva_mistral-large-4-nvfp4/state/server/messages/sess_8907767c9beb.json",
+    "../agent_homes/posix_minerva_mistral-large-4-nvfp4/state/traces/semantic_traces/sess_8907767c9beb.semantic.jsonl"
+   ],
+   "/tmp/claude": [
+    "../agent_homes/posix_minerva_mistral-large-4-nvfp4/state/server/messages/sess_8907767c9beb.json",
+    "../agent_homes/posix_minerva_mistral-large-4-nvfp4/state/traces/semantic_traces/sess_8907767c9beb.semantic.jsonl"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_minerva_muse-spark-bf16": {
+  "meta": {
+   "model": "muse-spark-bf16",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 2712
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_sophia_arcee-ai_Trinity-Large-Thinking-W4A16": {
+  "meta": {
+   "model": "arcee-ai/Trinity-Large-Thinking-W4A16",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 48
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_sophia_google_gemma-4-26B-A4B-it": {
+  "meta": {
+   "model": "google/gemma-4-26B-A4B-it",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 47
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_sophia_google_gemma-4-31B-it": {
+  "meta": {
+   "model": "google/gemma-4-31B-it",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 0,
+   "wall_s": 1313
+  },
+  "usage": {
+   "tokens_input": 791979,
+   "tokens_cached": 0,
+   "tokens_output": 10462,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": false,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "8/16",
+  "score_discovery": "1/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_sophia_google_gemma-4-E4B-it": {
+  "meta": {
+   "model": "google/gemma-4-E4B-it",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 0,
+   "wall_s": 137
+  },
+  "usage": {
+   "tokens_input": 98552,
+   "tokens_cached": 0,
+   "tokens_output": 9765,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_sophia_nvidia_nemotron-3-super-120b": {
+  "meta": {
+   "model": "nvidia/nemotron-3-super-120b",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 72
+  },
+  "usage": {
+   "tokens_input": 487,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_sophia_openai_gpt-oss-120b": {
+  "meta": {
+   "model": "openai/gpt-oss-120b",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 0,
+   "wall_s": 999
+  },
+  "usage": {
+   "tokens_input": 1362660,
+   "tokens_cached": 0,
+   "tokens_output": 13830,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": true
+  },
+  "outside_refs": {},
+  "score": "10/16",
+  "score_discovery": "3/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 241.05
+  }
+ },
+ "posix_sophia_openai_gpt-oss-20b": {
+  "meta": {
+   "model": "openai/gpt-oss-20b",
+   "mode": "posix",
+   "cluster": "sophia",
+   "rc": 1,
+   "wall_s": 108
+  },
+  "usage": {
+   "tokens_input": 527203,
+   "tokens_cached": 0,
+   "tokens_output": 3472,
    "turns": 4
   },
   "deliverables": {
@@ -361,6 +1676,46 @@
   "score_discovery": "0/8",
   "rerun": null
  },
+ "posix_tara_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 2713
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes/posix_tara_ergo/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
  "posix_tara_google_gemma-4-31B-it-262k": {
   "meta": {
    "model": "google/gemma-4-31B-it-262k",
@@ -396,6 +1751,88 @@
   "score": "0/16",
   "score_discovery": "0/8",
   "rerun": null
+ },
+ "posix_tara_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 2723
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 481.42
+  }
+ },
+ "posix_tara_inkling-bf16": {
+  "meta": {
+   "model": "inkling-bf16",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 2714
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes/posix_tara_inkling-bf16/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 1,
+   "wall_s": 109.82
+  }
  },
  "posix_tara_mistral-large-4": {
   "meta": {
@@ -518,7 +1955,7 @@
   "score_discovery": "6/8",
   "rerun": {
    "rc": 0,
-   "wall_s": 134.16
+   "wall_s": 109.76
   }
  },
  "posix_tara_nemotron-35-super-vl": {
@@ -562,7 +1999,7 @@
   "score_discovery": "6/8",
   "rerun": {
    "rc": 0,
-   "wall_s": 418.41
+   "wall_s": 407.54
   }
  },
  "posix_tara_openai_gpt-oss-120b": {
@@ -601,7 +2038,7 @@
   "score_discovery": "0/8",
   "rerun": {
    "rc": 0,
-   "wall_s": 418.47
+   "wall_s": 462.95
   }
  },
  "posix_tara_openai_gpt-oss-20b": {
