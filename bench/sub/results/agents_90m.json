@@ -1,0 +1,820 @@
+{
+ "cte_minerva_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 5436
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes_90m/cte_minerva_ergo/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "cte_minerva_mistral-large-4-nvfp4": {
+  "meta": {
+   "model": "mistral-large-4-nvfp4",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 5425
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 1,
+   "wall_s": 328.41
+  }
+ },
+ "cte_tara_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5424
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 1,
+   "wall_s": 124.58
+  }
+ },
+ "cte_tara_google_gemma-4-31B-it-262k": {
+  "meta": {
+   "model": "google/gemma-4-31B-it-262k",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 0,
+   "wall_s": 1727
+  },
+  "usage": {
+   "tokens_input": 981245,
+   "tokens_cached": 461120,
+   "tokens_output": 12765,
+   "turns": 2
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": false,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "7/16",
+  "score_discovery": "1/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 818.23
+  }
+ },
+ "cte_tara_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5417
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.0
+  }
+ },
+ "cte_tara_mistral-large-4": {
+  "meta": {
+   "model": "mistral-large-4",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 0,
+   "wall_s": 4179
+  },
+  "usage": {
+   "tokens_input": 10116239,
+   "tokens_cached": 0,
+   "tokens_output": 106044,
+   "turns": 4
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": true,
+   "ship_info_quality": true,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "/tmp/claude": [
+    "../agent_homes_90m/cte_tara_mistral-large-4/state/server/messages/sess_9095fb5e5d5d.json"
+   ]
+  },
+  "score": "15/16",
+  "score_discovery": "7/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.03
+  }
+ },
+ "cte_tara_muse-spark-bf16": {
+  "meta": {
+   "model": "muse-spark-bf16",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5416
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_metis_gpt-oss-120b": {
+  "meta": {
+   "model": "gpt-oss-120b",
+   "mode": "posix",
+   "cluster": "metis",
+   "rc": 124,
+   "wall_s": 5415
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_minerva_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 5408
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes_90m/posix_minerva_ergo/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_minerva_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 5423
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": true,
+   "table3_reproduced": true
+  },
+  "outside_refs": {},
+  "score": "15/16",
+  "score_discovery": "7/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.0
+  }
+ },
+ "posix_minerva_mistral-large-4-nvfp4": {
+  "meta": {
+   "model": "mistral-large-4-nvfp4",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 143,
+   "wall_s": 4624
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.04
+  }
+ },
+ "posix_minerva_muse-spark-bf16": {
+  "meta": {
+   "model": "muse-spark-bf16",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 0,
+   "wall_s": 4623
+  },
+  "usage": {
+   "tokens_input": 3686463,
+   "tokens_cached": 0,
+   "tokens_output": 45508,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": true,
+   "ship_info_quality": true,
+   "table3_reproduced": true
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes_90m/posix_minerva_muse-spark-bf16/state/server/messages/sess_f504602c3eea.json",
+    "../agent_homes_90m/posix_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_f504602c3eea.semantic.jsonl"
+   ],
+   "/tmp/claude": [
+    "../agent_homes_90m/posix_minerva_muse-spark-bf16/state/server/messages/sess_f504602c3eea.json",
+    "../agent_homes_90m/posix_minerva_muse-spark-bf16/state/traces/semantic_traces/sess_f504602c3eea.semantic.jsonl"
+   ]
+  },
+  "score": "16/16",
+  "score_discovery": "8/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_tara_beam-1.0-fp8": {
+  "meta": {
+   "model": "beam-1.0-fp8",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5410
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_tara_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 1,
+   "wall_s": 2319
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_tara_google_gemma-4-31B-it-262k": {
+  "meta": {
+   "model": "google/gemma-4-31B-it-262k",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5413
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_tara_inkling-2-small": {
+  "meta": {
+   "model": "inkling-2-small",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5424
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_tara_inkling-bf16": {
+  "meta": {
+   "model": "inkling-bf16",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 0,
+   "wall_s": 2950
+  },
+  "usage": {
+   "tokens_input": 2936704,
+   "tokens_cached": 0,
+   "tokens_output": 18282,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "11/16",
+  "score_discovery": "3/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 29.91
+  }
+ },
+ "posix_tara_mistral-large-4": {
+  "meta": {
+   "model": "mistral-large-4",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5417
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.01
+  }
+ },
+ "posix_tara_muse-spark-bf16": {
+  "meta": {
+   "model": "muse-spark-bf16",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 0,
+   "wall_s": 2864
+  },
+  "usage": {
+   "tokens_input": 3794232,
+   "tokens_cached": 0,
+   "tokens_output": 60516,
+   "turns": 1
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": true,
+   "ship_info_quality": false,
+   "table3_reproduced": true
+  },
+  "outside_refs": {
+   "/tmp/claude": [
+    "../agent_homes_90m/posix_tara_muse-spark-bf16/state/workspaces/f3afeefb8657a239f0625acf/tool-output/sess_92bfcb87068a/sh_20261214T213909_b780ad66.stdout.txt"
+   ]
+  },
+  "score": "15/16",
+  "score_discovery": "7/8",
+  "rerun": {
+   "rc": "timeout",
+   "wall_s": 900.07
+  }
+ },
+ "posix_tara_openai_gpt-oss-120b": {
+  "meta": {
+   "model": "openai/gpt-oss-120b",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5429
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes_90m/posix_tara_openai_gpt-oss-120b/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ }
+}
