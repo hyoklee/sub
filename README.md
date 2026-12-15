@@ -51,6 +51,9 @@ It follows the [LLM wiki pattern](llm-wiki.md) used by
     nemotron-3-ultra and nemotron-35-super-vl (15/16 clio-core, 14/16
     files) and inkling-bf16 (14/16 clio-core).
   - **By mode:** clio-core runs total 82 points against 57 on files.
+    With a 90-minute cap (re-runs of the 18 zero-score timeouts, plus Ergo
+    on Minerva), files catch up: 114 points against 104, best run per tag.
+    clio-core's lead at 45 minutes came mostly from finishing in time.
   - **Zero scores:** 37 of 50 runs scored 0, from timeouts, HTTP 503 and
     context limits.
 

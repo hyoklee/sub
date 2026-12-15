@@ -1,5 +1,14 @@
 # Log (newest first)
 
+## 2026-12-15 — 90-minute re-runs scored
+- 20 runs (the 18 zero-score timeouts plus Ergo on Minerva), 90-minute cap.
+  6 score, including muse-spark-bf16 Minerva posix 16/16.
+- With the longer cap, files (posix) match or beat clio-core in total
+  score; the 45-minute advantage was mostly finishing in time.
+- Ergo failed all 4 runs: reasoning used the whole 32,768-token output.
+- Fixed `score_agents.py` scanning the wrong agent homes for a
+  suffixed run root.
+
 ## 2026-12-15 — AIS check and Hormuz cables
 - Checked the vessel labels against VLIZ OpenAIS vessel density for
   June 2023 (`src/ref/sub_ais_check.py`). Raw campaign AIS is not public.

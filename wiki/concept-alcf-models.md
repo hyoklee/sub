@@ -81,7 +81,7 @@ Every other run scored 0. By cause:
     nemotron-35-super-vl);
   - the 9/11 s steps or 8,616 per day: 6 of 13;
   - the 96.95 Hz top edge: 6 of 13.
-  - Every run that found the notch or the ship_info issues read through
+  - In this 45-minute sweep, every run that found the notch or the ship_info issues read through
     clio-core.
 
 **Reading this.**
@@ -112,9 +112,70 @@ Every other run scored 0. By cause:
 - **Sophia:** the first runs on Sophia in this series. Of 7 models, 2
   scored and 3 were never ready.
 
+
+## 90-minute re-runs (2026-12-13 to 2026-12-15)
+
+The 18 runs that timed out at 45 minutes without an answer were run again
+with a 90-minute cap ([../bench/sub/rerun_timeouts.sh](../bench/sub/rerun_timeouts.sh)).
+Ergo on Minerva (cte and posix) was added. Tables:
+[../bench/sub/results/agents_90m.md](../bench/sub/results/agents_90m.md);
+deliverables: [../bench/sub/agent_runs_90m/](../bench/sub/agent_runs_90m/).
+
+**6 of 20 now score:**
+
+| Model (cluster) | data | score (discovery) | wall (s) | missed |
+|---|---|---|---|---|
+| muse-spark-bf16 (minerva) | posix | **16/16 (8/8)** | 4,623 | — |
+| mistral-large-4 (tara) | cte | 15/16 (7/8) | 4,179 | Table 3 reproduced |
+| muse-spark-bf16 (tara) | posix | 15/16 (7/8) | 2,864 | ship_info quality |
+| inkling-2-small (minerva) | posix | 15/16 (7/8) | 5,423, answer written before the cap | notch |
+| inkling-bf16 (tara) | posix | 11/16 (3/8) | 2,950 | gap, steps, notch, ship_info, Table 3 |
+| gemma-4-31B-it-262k (tara) | cte | 7/16 (1/8) | 1,727 | 9 checks |
+
+**Still 0 (14):**
+- **90-minute cap again:** muse-spark-bf16 Tara cte, mistral-large-4 Tara
+  posix, mistral-large-4-nvfp4 Minerva ×2, inkling-2-small Tara ×2,
+  gemma-4-31B-it-262k Tara posix, openai/gpt-oss-120b Tara posix,
+  gpt-oss-120b Metis posix, beam-1.0-fp8 Tara posix.
+- **Ergo, all 4 runs:**
+  - Tara posix and Minerva posix: four replies each stopped at exactly
+    32,768 output tokens, all of them reasoning, so no tool call or
+    answer came back (`finish_reason=length`).
+  - Tara cte and Minerva cte got no further than the task prompt in 90
+    minutes; a tool call stalled behind clio-agent's permission gate.
+  - 32,768 is clio-agent's fallback for models its catalogs do not know.
+    Whether that cap or a server-side one cut the replies off was not
+    confirmed. The gateway advertises no reasoning-effort levels for
+    Ergo, so the alcf-ai client would not set one either.
+
+**What changes with 90 minutes.**
+- **Files catch up.** Combining the best run of each tag across both
+  sweeps:
+
+  | | scoring runs | sum of scores | sum of discovery |
+  |---|---|---|---|
+  | clio-core (cte) | 10 | 104 | 39 |
+  | files (posix) | 9 | 114 | 44 |
+
+- muse-spark-bf16 on Minerva now finds all 8 discoveries on files too. It
+  took 4,623 s on files; through clio-core it had written its 16/16 answer
+  by the 45-minute cap.
+- The notch is now found on files as well: 3 of 6 re-runs found it, 2 of
+  them on posix. The earlier observation that only clio-core runs found
+  the notch and the ship_info issues no longer holds.
+- **Reading:** at 45 minutes clio-core's advantage was largely speed:
+  more runs finished in time. Given 90 minutes, the strong models find the
+  same things from the files. The numbers are small (one run per tag),
+  so this is a tendency, not a measurement.
+- **Leak check:** the scorer looked for outside references in the wrong
+  agent homes (the 45-minute ones). Fixed and re-scanned. The remaining
+  hits are `ps` listings of other users' processes on the shared login
+  node and the omni.yaml header's file name; no run read the reference
+  outputs.
+
 **Retry candidates:**
 - the 8 HTTP 503 runs;
-- the 19 timeouts, with a longer cap such as 90 minutes;
+- Ergo with a lower reasoning effort or a larger output cap;
 - Mistral-Large-3, once clio-agent's base prompt fits in 32k.
 
 Related: [concept-clio-core-performance.md](concept-clio-core-performance.md).

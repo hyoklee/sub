@@ -60,5 +60,11 @@
     threads;
   - 8 met HTTP 503 endpoints;
   - Metis Mistral-Large-3 cannot hold clio-agent's 34k-token first request.
+- **90-minute re-runs** of the 18 zero-score timeouts, plus Ergo on
+  Minerva: 6 of 20 now score, including muse-spark-bf16 on Minerva at
+  16/16 from the files. Taking the best run of each tag, files total 114
+  (44 discovery) against 104 (39) for clio-core. At 45 minutes,
+  clio-core's lead came mostly from finishing in time. Ergo failed all 4
+  runs: its reasoning used up the 32,768-token output.
 - The harness is described in
   [concept-clio-agent-harness.md](concept-clio-agent-harness.md).

@@ -129,6 +129,31 @@ reference report 15/16 (8/8).
 - **Gateway outage:** 2026-12-11 03:41–05:01 UTC, HTTP 500 for bodies over
   about 8–10 KB on every cluster. The sweep started after it recovered.
 
+
+### 5a. Addendum 2026-12-15: 90-minute re-runs (20 runs)
+
+The 18 zero-score timeouts were re-run with a 90-minute cap, plus Ergo on
+Minerva. 6 of 20 now score:
+- muse-spark-bf16 Minerva posix **16/16 (8/8)**;
+- mistral-large-4 Tara cte, muse-spark-bf16 Tara posix and
+  inkling-2-small Minerva posix 15/16 (7/8);
+- inkling-bf16 Tara posix 11/16 (3/8);
+- gemma-4-31B-it-262k Tara cte 7/16 (1/8).
+
+The other 14 still score 0: 10 hit the 90-minute cap again, and all 4
+Ergo runs failed (replies cut off at 32,768 output tokens, all reasoning,
+on posix; stalled tool calls on cte).
+
+**This revises the conclusion above.** Best run per tag across both
+sweeps: clio-core 10 runs, 104 points (39 discovery); files 9 runs, 114
+points (44 discovery). With 90 minutes the strong models find the notch
+and the other discoveries from the files too. At 45 minutes clio-core's
+advantage was mainly that more runs finished in time. One run per tag, so
+this is a tendency, not a measurement.
+
+Tables: [../bench/sub/results/agents_90m.md](../bench/sub/results/agents_90m.md);
+details: [../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
+
 Per-run tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
 Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).
 Wiki: [../wiki/concept-clio-core-performance.md](../wiki/concept-clio-core-performance.md),
