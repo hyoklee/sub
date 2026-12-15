@@ -52,7 +52,7 @@ for p in "$repo"/{src,doc,wiki,omni/make_omni.py} \
   p=${p%/}
   case $p in "$S/sweep.log"|"$S/runtime.log") continue;; esac
   [ -e "$p" ] && [ "$p" != "$w" ] && [ "$p" != "$CLIO_AGENT_HOME" ] && [ "$p" != "$R/_hooks" ] \
-    && [ "$(stat -c %a "$p")" != 0 ] || continue
+    && [ $(( 8#$(stat -c %a "$p") & 8#777 )) != 0 ] || continue  # setgid dirs read 2000 when locked
   locked+=("$p:$(stat -c %a "$p")"); chmod 000 "$p"
 done
 unlock() { for e in "${locked[@]}"; do chmod "${e##*:}" "${e%:*}"; done; }
@@ -74,7 +74,9 @@ trap unlock EXIT
   esac
   maxt=${SUB_MAX_TOKENS:-$maxt}
   case $cluster in sophia) api=sophia/vllm/v1;; *) api=$cluster/api/v1;; esac
-  export ALCF_INFERENCE_TOKEN=$("$V/bin/python" -c \
+  # From the default clio-agent home, where `argonne_auth authenticate` stores the
+  # sign-in; each run's own home has an empty token store.
+  export ALCF_INFERENCE_TOKEN=$(env -u CLIO_AGENT_HOME "$V/bin/python" -c \
     "from clio_agent.providers import argonne_auth as a; print(a.get_access_token(allow_interactive=False))")
   export CLIO_LM_PROVIDER=argonne_metis
   export CLIO_LM_API_BASE=https://inference-api.alcf.anl.gov/resource_server/$api
