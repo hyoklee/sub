@@ -8,7 +8,7 @@ H=$(cd "$(dirname "$0")" && pwd)
 S=${SUB_SCRATCH:-/lus/flare/projects/IOWarp/hyoklee/sub}
 list=$1; to=${2:-5400}; sfx=${3:-90m}
 export SUB_TIMEOUT=$to SUB_RUN_ROOT=$S/agent_runs_$sfx SUB_AGENT_HOMES=$S/agent_homes_$sfx
-export SUB_LOCK="$S/agent_runs $S/agent_homes $S/old_agent_runs $S/ais $(ls -d $S/failed_preflight_* 2>/dev/null | tr '\n' ' ')"
+export SUB_LOCK="$S/agent_runs $S/agent_homes $(ls -d $S/agent_runs_* $S/agent_homes_* 2>/dev/null | grep -v "_$sfx\$" | tr "\n" " ")$S/old_agent_runs $S/ais $(ls -d $S/failed_preflight_* 2>/dev/null | tr '\n' ' ')"
 mkdir -p "$SUB_RUN_ROOT" "$SUB_AGENT_HOMES"
 source "$H/clio_env.sh"
 rows() { CTP_LOG_LEVEL=error PYTHONPATH=$PYTHONPATH:$H timeout 120 $S/venv/bin/python -c "import cte_read as cr; print(len(cr.manifest()))" 2>/dev/null | tail -1; }

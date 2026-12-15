@@ -45,7 +45,7 @@ fi
 # (agents walk up from their workspace). Restored on exit.
 locked=()
 for p in "$repo"/{src,doc,wiki,omni/make_omni.py} \
-         "$here"/{results,agent_runs,perf_access.sh,perf_ingest.sh,score_agents.py,summarize.py,fetch_ref.sh} \
+         "$here"/{results,agent_runs,agent_runs_90m,perf_access.sh,perf_ingest.sh,score_agents.py,summarize.py,fetch_ref.sh} \
          "$S"/{ref,ref_misc,zen,perf,perf_ingest,dvcache,old_agent_runs} "$S"/*.json "$S"/*.log "$S"/*.npy "$S"/*.err \
          "${SUB_AGENT_HOMES:-$S/agent_homes}"/* "$HOME/.clio/cae_dataverse" \
          /lus/flare/projects/IOWarp/hyoklee/{well,jerk} "$HOME"/{well,jerk} /tmp/claude-36126/s "$R"/*/ $SUB_LOCK; do
