@@ -141,8 +141,9 @@ Minerva. 6 of 20 now score:
 - gemma-4-31B-it-262k Tara cte 7/16 (1/8).
 
 The other 14 still score 0: 10 hit the 90-minute cap again, and all 4
-Ergo runs failed (replies cut off at 32,768 output tokens, all reasoning,
-on posix; stalled tool calls on cte).
+Ergo runs failed. On posix, replies were cut off at the harness's
+32,768-token output cap, all of it reasoning. On cte, the runs were still
+working (60 and 118 tool calls) when the cap hit.
 
 **This revises the conclusion above.** Best run per tag across both
 sweeps: clio-core 10 runs, 104 points (39 discovery); files 9 runs, 114

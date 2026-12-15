@@ -59,6 +59,7 @@ unlock() { for e in "${locked[@]}"; do chmod "${e##*:}" "${e%:*}"; done; }
 trap unlock EXIT
 (
   # Context window from the ALCF models page (2026-12-09); output cap 32k
+  # unless set below or by SUB_MAX_TOKENS
   # (16k for 64k windows, 8k for Metis's 32k Mistral-Large-3).
   case $cluster:$m in
     tara:openai/gpt-oss-20b|sophia:openai/gpt-oss-120b) ctx=65536; maxt=16384;;
@@ -67,8 +68,11 @@ trap unlock EXIT
     sophia:google/gemma-4-31B-it) ctx=128000; maxt=32768;;
     *:google/gemma-4-31B-it-262k|metis:gemma-4-31B-it|sophia:google/gemma-4-26B-A4B-it|sophia:nvidia/nemotron-3-super-120b) ctx=262144; maxt=32768;;
     metis:Mistral-Large-3-675B-Instruct-2512) ctx=32768; maxt=8192;;
+    # Ergo reasons at length: 32k of output went entirely to reasoning (2026-12-14).
+    *:ergo) ctx=1048576; maxt=131072;;
     *) ctx=1000000; maxt=32768;;
   esac
+  maxt=${SUB_MAX_TOKENS:-$maxt}
   case $cluster in sophia) api=sophia/vllm/v1;; *) api=$cluster/api/v1;; esac
   export ALCF_INFERENCE_TOKEN=$("$V/bin/python" -c \
     "from clio_agent.providers import argonne_auth as a; print(a.get_access_token(allow_interactive=False))")

@@ -141,12 +141,17 @@ deliverables: [../bench/sub/agent_runs_90m/](../bench/sub/agent_runs_90m/).
   - Tara posix and Minerva posix: four replies each stopped at exactly
     32,768 output tokens, all of them reasoning, so no tool call or
     answer came back (`finish_reason=length`).
-  - Tara cte and Minerva cte got no further than the task prompt in 90
-    minutes; a tool call stalled behind clio-agent's permission gate.
-  - 32,768 is clio-agent's fallback for models its catalogs do not know.
-    Whether that cap or a server-side one cut the replies off was not
-    confirmed. The gateway advertises no reasoning-effort levels for
-    Ergo, so the alcf-ai client would not set one either.
+  - Tara cte and Minerva cte worked until the cap: 118 and 60 tool calls
+    in one unfinished turn. Tara wrote a `verify.py` that fails; neither
+    wrote `answer.md`.
+  - **Correction (2026-12-15):** the 32,768 cap was set by this harness,
+    not by clio-agent. `run_agent_sub.sh` sets `CLIO_LM_MAX_TOKENS=32768`
+    for every model without its own entry, carried over from the Well.
+    An earlier version of this page blamed clio-agent's fallback.
+  - The gateway advertises no reasoning-effort levels for Ergo, so the
+    alcf-ai client would not set one. clio-agent's thinking level is not
+    sent on the ALCF (vLLM) path for a model with unknown reasoning
+    controls either.
 
 **What changes with 90 minutes.**
 - **Files catch up.** Combining the best run of each tag across both

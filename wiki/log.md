@@ -1,5 +1,14 @@
 # Log (newest first)
 
+## 2026-12-15 — clio-agent update, Ergo corrections
+- clio-agent `develop` fast-forwarded to 8110abac3 (0.9.7.8). Syncing its
+  environment exposed a bug: ALCF sign-in failed under globus-sdk 4, and
+  the Globus `tokens.json` session was not carried over. Fixed on the
+  fork, branch `fix/argonne-globus-sdk4` (408c1fce2), with tests.
+- Correction: the 32,768-token cap on Ergo came from this harness
+  (`CLIO_LM_MAX_TOKENS`), not from clio-agent. Ergo's cte runs were
+  working until the cap, not stalled.
+
 ## 2026-12-15 — 90-minute re-runs scored
 - 20 runs (the 18 zero-score timeouts plus Ergo on Minerva), 90-minute cap.
   6 score, including muse-spark-bf16 Minerva posix 16/16.

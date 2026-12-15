@@ -65,6 +65,7 @@
   16/16 from the files. Taking the best run of each tag, files total 114
   (44 discovery) against 104 (39) for clio-core. At 45 minutes,
   clio-core's lead came mostly from finishing in time. Ergo failed all 4
-  runs: its reasoning used up the 32,768-token output.
+  runs: on files its reasoning used up the harness's 32,768-token output
+  cap; with clio-core it was still working at 90 minutes.
 - The harness is described in
   [concept-clio-agent-harness.md](concept-clio-agent-harness.md).
