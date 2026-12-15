@@ -137,7 +137,9 @@ def main(root, do_rerun):
         r["findings"] = score_text(ans)
         r["score"] = f"{sum(r['findings'].values())}/{len(CHECKS)}"
         r["score_discovery"] = f"{sum(r['findings'][k] for k in DISCOVERY)}/{len(DISCOVERY)}"
-        home = os.path.join(os.path.dirname(os.path.abspath(root)), "agent_homes", tag)
+        # agent_runs[_suffix] pairs with agent_homes[_suffix]
+        homes = os.path.basename(os.path.abspath(root)).replace("agent_runs", "agent_homes", 1)
+        home = os.path.join(os.path.dirname(os.path.abspath(root)), homes, tag)
         for f in glob.glob(os.path.join(w, "**", "*"), recursive=True) + \
                  glob.glob(os.path.join(home, "state", "**", "*"), recursive=True):
             if (not os.path.isfile(f) or f.endswith(("paper.txt", ".h5", ".zip", "/omni.yaml"))
