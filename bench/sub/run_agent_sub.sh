@@ -45,7 +45,7 @@ fi
 # (agents walk up from their workspace). Restored on exit.
 locked=()
 for p in "$repo"/{src,doc,wiki,omni/make_omni.py} \
-         "$here"/{results,perf_access.sh,perf_ingest.sh,score_agents.py,summarize.py,fetch_ref.sh} \
+         "$here"/{results,agent_runs,perf_access.sh,perf_ingest.sh,score_agents.py,summarize.py,fetch_ref.sh} \
          "$S"/{ref,ref_misc,zen,perf,perf_ingest,dvcache,old_agent_runs} "$S"/*.json "$S"/*.log "$S"/*.npy "$S"/*.err \
          "${SUB_AGENT_HOMES:-$S/agent_homes}"/* "$HOME/.clio/cae_dataverse" \
          /lus/flare/projects/IOWarp/hyoklee/{well,jerk} "$HOME"/{well,jerk} /tmp/claude-36126/s "$R"/*/ $SUB_LOCK; do
@@ -98,5 +98,9 @@ EOF
     > "$w/out.json" 2> "$w/stderr.log"
   rc=$?
   "$CLIO_PREFIX/clio" stop >/dev/null 2>&1  # a timed-out turn keeps running in the server
+  # clio stop can leave a busy server behind; kill whatever still runs with this home.
+  for p in $(pgrep -u "$USER" -f clio-agent); do
+    grep -qxF "CLIO_AGENT_HOME=$CLIO_AGENT_HOME" <(tr '\0' '\n' < /proc/$p/environ 2>/dev/null) && kill "$p" 2>/dev/null
+  done
   echo "{\"model\":\"$m\",\"mode\":\"$mode\",\"cluster\":\"$cluster\",\"rc\":$rc,\"wall_s\":$(( $(date +%s)-start ))}" > "$w/meta.json"
   cat "$w/meta.json" )
