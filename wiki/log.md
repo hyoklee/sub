@@ -1,5 +1,15 @@
 # Log (newest first)
 
+## 2026-12-15 — AIS check and Hormuz cables
+- Checked the vessel labels against VLIZ OpenAIS vessel density for
+  June 2023 (`src/ref/sub_ais_check.py`). Raw campaign AIS is not public.
+- New inconsistency I-10: recreational craft are 24–33% of vessel time
+  offshore Zeebrugge but 0.1% of near-cable windows. See
+  [concept-ais-check.md](concept-ais-check.md).
+- Added which cables cross the Strait of Hormuz to
+  [concept-hormuz-transfer.md](concept-hormuz-transfer.md), with two
+  corrections to the first answer.
+
 ## 2026-12-13 — query: ship counts in the Strait of Hormuz
 - Filed [concept-hormuz-transfer.md](concept-hormuz-transfer.md).
 - The answer is no, as published: the model gives one nearest vessel, the

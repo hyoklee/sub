@@ -99,6 +99,21 @@ The Table 3 setup is in [../wiki/concept-xgboost-baseline.md](../wiki/concept-xg
 - The paper's "two cases" sentence (§4.1) admits this reading, but Table 3
   does not say so.
 
+**I-10. The labels leave out recreational vessels (checked against open AIS).**
+- Raw AIS for the campaign is not public, so the paper's vessel counts
+  cannot be redone. The vessel *mix* can be checked against VLIZ OpenAIS
+  vessel density for June 2023 (`src/ref/sub_ais_check.py` →
+  `bench/sub/results/ais_check.json`).
+- Sailing and pleasure craft are 28–33% of vessel time offshore Zeebrugge
+  (known AIS types; 24–28% with "Unknown"), but 0.1% of the dataset's
+  near-cable windows: "Pleasure Craft" never occurs and "Sailing vessel"
+  occurs in 28 of 74,771 windows. Fishing is 1.9% against 4–13%.
+- The paper describes no such filter. `y` therefore behaves like the
+  distance to the nearest commercial or other large vessel.
+- Limits: the cable route is withheld, so the OpenAIS cells are a proxy;
+  OpenAIS covers all of June, the campaign 16–25 June.
+- Details: [../wiki/concept-ais-check.md](../wiki/concept-ais-check.md).
+
 ## Not in the paper
 
 - **Trivial baseline:** always predicting "no vessel within 1,000 m" scores

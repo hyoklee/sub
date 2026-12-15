@@ -8,7 +8,7 @@
 
 ## Reports (../doc)
 
-- [Key findings](../doc/sub_key_findings.md) — paper vs Zenodo data; Table 3 reproduced, 9 inconsistencies
+- [Key findings](../doc/sub_key_findings.md) — paper vs Zenodo data; Table 3 reproduced, 10 inconsistencies
 - [2026-12-11 performance](../doc/20261211_sub_clio_cae_alcf_models.md) — ingest and analysis with/without clio-core; ALCF models × {clio-core, files}
 
 ## Sources
@@ -25,7 +25,8 @@
 - [Labels and ship_info](concept-labels-and-ship-info.md) — 24,250 vs 50,521 at 1 km (paper 22,347); type and size quality
 - [Frequency bands](concept-frequency-bands.md) — Eq. 1 = fbands.csv; 4–96.95 Hz; notch 47.58–52.21 Hz
 - [XGBoost baseline](concept-xgboost-baseline.md) — Table 3 reproduced; below-1 km MAE needs a proximity-restricted model
-- [Hormuz transfer](concept-hormuz-transfer.md) — could this approach count ships in the Strait of Hormuz? Not as published; what a version there would need
+- [Hormuz transfer](concept-hormuz-transfer.md) — could this approach count ships in the Strait of Hormuz? Not as published; what a version there would need; which cables cross the strait
+- [AIS check](concept-ais-check.md) — the vessel mix against VLIZ OpenAIS, June 2023; recreational craft missing from the labels (I-10)
 
 ## Concepts — clio-core and agents
 

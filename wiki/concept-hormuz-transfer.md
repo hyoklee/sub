@@ -74,3 +74,51 @@ data, new labels and retraining.
 4. Validation against AIS, including the windows where AIS is silent.
 
 Related: [overview.md](overview.md), [concept-paper-vs-data.md](concept-paper-vs-data.md).
+
+## Are there cables under the strait? (checked 2026-12-13)
+
+Yes. Every telecom system serving the Gulf states has to cross Hormuz.
+
+**Which systems.** Sources from 2026 differ on the count:
+- one lists six live systems: 2Africa, AAE-1, FALCON, Gulf Bridge
+  International (GBI), Tata TGN-Gulf and OMRAN/EPEG;
+- another counts five;
+- counts of 15–20 include regional branches.
+
+Check the inventory against TeleGeography's map before relying on it.
+
+**Status and politics.**
+- **Route:** TeleGeography reports that the cables were laid in Omani
+  waters through the strait.
+- **2Africa Pearls:** construction of the Gulf extension was suspended in
+  2026 during the conflict.
+- **Iran:** has threatened to place cables crossing the strait under
+  Iranian permits.
+
+**How they differ from the Zeebrugge cable.** The paper's cable was 28 km,
+unrepeatered and laid for power-cable monitoring, in water about 20 m deep.
+The Hormuz cables differ in four ways:
+1. **Repeaters.** Long-haul systems are repeatered. DAS backscatter does
+   not pass optical amplifiers, so only the span from a landing station
+   (or an offshore interrogator) to the first repeater can be sensed.
+   Whether that span crosses the traffic separation lanes depends on each
+   route.
+2. **Fibre.** A dark fibre, or a method that shares a working fibre, plus
+   the operator's consent.
+3. **Site.** The channel is deeper (tens of metres to over 100 m), with a
+   different seabed and burial. The paper's model would need retraining.
+4. **Access.** The cables land in Oman, the UAE and Iran, in a contested
+   area.
+
+**Corrections.** Two statements in the conversation's first answer were
+wrong:
+- it said AAE-1 lands at Fujairah to avoid the strait, but AAE-1 is
+  listed among the systems crossing it;
+- it gave 2Africa Pearls as a crossing system without noting that its
+  construction is suspended.
+
+Sources:
+[TeleGeography](https://resources.telegeography.com/submarine-cable-infrastructure-strait-hormuz),
+[Maritime Executive](https://maritime-executive.com/article/why-network-engineers-are-worried-if-strait-of-hormuz-crisis-persists),
+[RCR Wireless](https://rcrwireless.com/20260316/carriers/war-submarine-cable),
+[Submarine Networks](https://www.submarinenetworks.com/en/nv/insights/war-in-the-gulf-severs-the-world-s-digital-arteries).

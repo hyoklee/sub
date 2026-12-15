@@ -22,7 +22,7 @@ It follows the [LLM wiki pattern](llm-wiki.md) used by
     - shapes, dates, segment, the Eq. 1 bands and the environmental ranges;
     - XGBoost Table 3: classification within 0.5 points, global MAE 3.6–5.0%
       lower.
-  - **Nine inconsistencies:**
+  - **Ten inconsistencies:**
     - "nearby" count 24,250, not 22,347;
     - channels 59–61 are non-zero in 862 windows;
     - 228 h with a 20 h hole, not "ten days of continuous recording";
@@ -31,7 +31,9 @@ It follows the [LLM wiki pattern](llm-wiki.md) used by
     - notch 47.58–52.21 Hz, not 49–51;
     - segment 2,552.5 m;
     - ship_info duplicates and NaN;
-    - the below-1 km MAE needs a model trained on near windows only.
+    - the below-1 km MAE needs a model trained on near windows only;
+    - recreational vessels are missing from the labels (checked against
+      VLIZ OpenAIS, June 2023).
 - **clio-core**
   ([doc/20261211_sub_clio_cae_alcf_models.md](doc/20261211_sub_clio_cae_alcf_models.md)).
   - **New CAE change:** inflating deflate-chunked HDF5 datasets in parallel

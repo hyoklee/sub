@@ -33,6 +33,7 @@ and is identical when read from the files or from clio-core.
 | I-7 | 2,554 m (abstract) / 2,553 m (§2.5) | 250 × 10.21 = **2,552.5 m**; 17,255 m is the start of channel 1690 | [Zenodo record](source-zenodo-record.md) |
 | I-8 | ship_info: type, length, beam | "Fishing vessel" / "Fishing Vessel" split; "Law enforcment"; **2,198** NaN; a 601 m vessel | [labels](concept-labels-and-ship-info.md) |
 | I-9 | Table 3 "below-1000 m MAE" | reproduced only by a regressor trained on < 1 km windows; the unrestricted model errs by **421–676 m** there | [XGBoost](concept-xgboost-baseline.md) |
+| I-10 | vessel labels (§2.3) | recreational craft are 0.1% of near-cable windows ("Pleasure Craft" never occurs) but 24–33% of June 2023 vessel time offshore Zeebrugge in VLIZ OpenAIS; fishing 1.9% vs 4–13%. `y` behaves like distance to the nearest *commercial or large* vessel | [AIS check](concept-ais-check.md) |
 
 ## Not in the paper
 
