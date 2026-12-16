@@ -82,6 +82,9 @@ trap unlock EXIT
   export CLIO_LM_API_BASE=https://inference-api.alcf.anl.gov/resource_server/$api
   export CLIO_LM_MODEL=$m CLIO_LM_CONTEXT_WINDOW=$ctx CLIO_LM_MAX_TOKENS=$maxt
   export CLIO_ALLOWED_ROOTS="$R:/tmp" CLIO_NO_UPDATE_CHECK=1
+  # One plugin store for all runs: a fresh home otherwise downloads the marketplace
+  # plugins again (over 5 minutes at a slow hour). Tooling only, no answers.
+  export CLIO_PLUGIN_STORE=${SUB_PLUGIN_STORE:-$S/plugin_store}
   export CLIO_SHELL_MAX_TIMEOUT_S=${CLIO_SHELL_MAX_TIMEOUT_S:-600}
   case $m in nemotron-35*) export CLIO_LM_MAX_REQUEST_IMAGES=${CLIO_LM_MAX_REQUEST_IMAGES:-1};; esac
   cat > "$CLIO_AGENT_HOME/sub_hooks.json" <<EOF
