@@ -178,9 +178,57 @@ deliverables: [../bench/sub/agent_runs_90m/](../bench/sub/agent_runs_90m/).
   node and the omni.yaml header's file name; no run read the reference
   outputs.
 
+
+## Ergo with a 131k output cap (2026-12-15 to 2026-12-16)
+
+Re-run of Ergo on Tara and Minerva, both modes, with a 90-minute cap, the
+model's 1,048,576-token context and a 131,072-token output cap
+([../bench/sub/results/agents_ergo.md](../bench/sub/results/agents_ergo.md)).
+These runs used clio-agent 0.9.7.8 plus the fixes below; earlier sweeps
+used 0.9.7.5.
+
+| run | tool calls | replies | reasoning tokens | replies at the 131,072 cap | end |
+|---|---|---|---|---|---|
+| Tara, files | 22 | 21 | 146,839 | 1 | 90-minute cap |
+| Tara, clio-core | 40 | 37 | 27,723 | 0 | 90-minute cap |
+| Minerva, files | 44 | 35 | 39,389 | 0 | HTTP 404 from the endpoint at 85 minutes |
+| Minerva, clio-core | 40 | 36 | 182,036 | 1 | 90-minute cap (was running cross-validation) |
+
+All four score 0/16: none wrote `answer.md`.
+
+**What this shows.**
+- **The larger output cap does not fix Ergo.** Two runs still had a reply
+  that reasoned through the whole output, now 131,072 tokens.
+- **Ergo is slow at this task:** about 2½ minutes per step, so 20–44
+  tool calls in 90 minutes. The models that scored made far more progress
+  in the same time.
+- **Reasoning effort:** a direct request with `reasoning_effort`
+  low/high made no visible difference (89, 312 and 100 tokens for none,
+  low and high on a short question). The gateway lists no effort levels
+  for Ergo, and clio-agent sends none on the ALCF (vLLM) path.
+- So the alcf-ai client would not help: it would configure the same
+  model with no effort setting.
+- **Leak check:** Ergo noticed the `omni.yaml` header comment naming
+  `doc/sub_key_findings.md` and `src/ref/sub_verify.py`, and called them
+  "likely hidden clues". They were locked, so it could not read them.
+  Runs now get a copy of `omni.yaml` without those two comment lines.
+
+**Problems found on the way, all fixed.** Failed attempts are kept in
+`old_agent_runs/` in scratch.
+
+| Problem | Fix |
+|---|---|
+| ALCF sign-in failed after syncing clio-agent: the code imported globus-sdk 3's `tokenstorage` while requiring globus-sdk ≥ 4.6 | fork `fix/argonne-globus-sdk4` |
+| The Globus `tokens.json` session was not carried over | same branch: imported into the default home |
+| A run's own home imported that stale file and was refused ("high-assurance timeout") | same branch: legacy import into the default home only; the harness now passes the default home's token |
+| `clio-agent -q` gave up on the recoverable 503 `agent_bootstrap_syncing` while session tools loaded | fork `fix/client-bootstrap-retry`: retry for up to 15 minutes |
+| The SSE reconnect budget was spent over a whole run, so a long run gave up at 73 minutes | fork `fix/client-sse-budget`: refill after progress |
+| Every fresh run home downloaded the marketplace plugins again (over 5 minutes at a slow hour) | harness: one shared plugin store |
+| The harness lock took a locked setgid directory (mode 2000) for unlocked, recorded 2000 and left it locked | harness: compare permission bits only |
+| clio-core ingest hung twice (a lost task) | succeeded on a clean runtime restart; not fixed |
+
 **Retry candidates:**
 - the 8 HTTP 503 runs;
-- Ergo with a lower reasoning effort or a larger output cap;
 - Mistral-Large-3, once clio-agent's base prompt fits in 32k.
 
 Related: [concept-clio-core-performance.md](concept-clio-core-performance.md).

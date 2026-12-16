@@ -1,5 +1,15 @@
 # Log (newest first)
 
+## 2026-12-16 — Ergo re-run with a 131k output cap
+- All four runs score 0/16; two replies reasoned through the whole
+  131,072-token cap. Ergo makes 22–44 tool calls in 90 minutes.
+- Fixed on the clio-agent fork: the first-message retry
+  (`fix/client-bootstrap-retry`), the SSE reconnect budget
+  (`fix/client-sse-budget`), and the legacy token import limited to the
+  default home (`fix/argonne-globus-sdk4`).
+- Harness: the default home's ALCF token, one shared plugin store, and
+  the setgid lock check.
+
 ## 2026-12-15 — clio-agent update, Ergo corrections
 - clio-agent `develop` fast-forwarded to 8110abac3 (0.9.7.8). Syncing its
   environment exposed a bug: ALCF sign-in failed under globus-sdk 4, and

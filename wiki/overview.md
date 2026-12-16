@@ -67,5 +67,8 @@
   clio-core's lead came mostly from finishing in time. Ergo failed all 4
   runs: on files its reasoning used up the harness's 32,768-token output
   cap; with clio-core it was still working at 90 minutes.
+  Re-run with a 131k output cap, it still scores 0 on all four: slow
+  (about 2½ minutes per step) and still prone to replies that are all
+  reasoning.
 - The harness is described in
   [concept-clio-agent-harness.md](concept-clio-agent-harness.md).

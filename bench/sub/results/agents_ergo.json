@@ -1,0 +1,164 @@
+{
+ "cte_minerva_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 124,
+   "wall_s": 5417
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes_ergo/cte_minerva_ergo/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8"
+ },
+ "cte_tara_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5430
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\bsub_verify": [
+    "../agent_homes_ergo/cte_tara_ergo/state/traces/semantic_traces/sess_6816ce745c6b.semantic.jsonl"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8"
+ },
+ "posix_minerva_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 5102
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "/tmp/claude": [
+    "../agent_homes_ergo/posix_minerva_ergo/state/server/messages/sess_bf4028d871c6.json",
+    "../agent_homes_ergo/posix_minerva_ergo/state/traces/semantic_traces/sess_bf4028d871c6.semantic.jsonl"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8"
+ },
+ "posix_tara_ergo": {
+  "meta": {
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "tara",
+   "rc": 124,
+   "wall_s": 5424
+  },
+  "usage": {},
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {
+   "\\.claude": [
+    "../agent_homes_ergo/posix_tara_ergo/state/gact-stderr.log"
+   ]
+  },
+  "score": "0/16",
+  "score_discovery": "0/8"
+ }
+}

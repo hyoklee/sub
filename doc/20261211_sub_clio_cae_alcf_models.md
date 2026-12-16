@@ -155,6 +155,22 @@ this is a tendency, not a measurement.
 Tables: [../bench/sub/results/agents_90m.md](../bench/sub/results/agents_90m.md);
 details: [../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
 
+
+### 5b. Addendum 2026-12-16: Ergo with a 131k output cap
+
+Ergo was re-run on Tara and Minerva, both modes, 90 minutes each, with its
+full 1M context and a 131,072-token output cap. All four score 0/16:
+- three hit the time cap, and Minerva files ended on an HTTP 404 from
+  the endpoint;
+- Ergo made 22–44 tool calls per run, about 2½ minutes per step;
+- two runs again had a reply that reasoned through the whole output cap.
+
+Neither the output cap nor a different client would fix this. Getting
+there exposed four clio-agent bugs (ALCF sign-in under globus-sdk 4, the
+token carry-over, the first-message retry and the SSE reconnect budget).
+They are fixed on the fork. Details:
+[../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
+
 Per-run tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
 Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).
 Wiki: [../wiki/concept-clio-core-performance.md](../wiki/concept-clio-core-performance.md),

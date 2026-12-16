@@ -31,7 +31,8 @@ cp "$here/prompt_$mode.txt" "$w/prompt.txt"
 pdftotext -layout "$repo/doc/sub.pdf" "$w/paper.txt"
 if [ "$mode" = cte ]; then
   cp "$here/cte_read.py" "$here/clio_sub.yaml" "$w/"
-  cp "$repo/omni/marlinks_ns_das.omni.yaml" "$w/omni.yaml"
+  # Without the header lines that name the reference findings and script.
+  grep -vE 'sub_key_findings|sub_verify\.py' "$repo/omni/marlinks_ns_das.omni.yaml" > "$w/omni.yaml"
   sed "s|^export CLIO_SERVER_CONF=.*|export CLIO_SERVER_CONF=$w/clio_sub.yaml|; /CAE_DATAVERSE_CACHE/d" \
     "$here/clio_env.sh" > "$w/clio_env.sh"
 else
