@@ -97,8 +97,60 @@ def usage(w):
     try:
         u = json.load(open(os.path.join(w, "out.json"))).get("usage") or {}
     except Exception:
-        return {}
+        return claude_usage(w)
     return {k: u.get(k) for k in ("tokens_input", "tokens_cached", "tokens_output", "turns")}
+
+
+def claude_usage(w):
+    """Claude Code stream-json (SUB_AGENT=alcf-claude): the result event's totals,
+    or, for a run cut off by the timeout, the sum over its assistant messages."""
+    tools, per_reply, result = 0, {}, None
+    try:
+        lines = open(os.path.join(w, "out.json"), errors="replace").read().splitlines()
+    except OSError:
+        return {}
+    for line in lines:
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("type") == "result":
+            result = e
+        elif e.get("type") == "assistant":
+            m = e.get("message") or {}
+            tools += sum(1 for c in m.get("content") or [] if c.get("type") == "tool_use")
+            # One reply arrives as one event per content block, sharing its id.
+            u, prev = m.get("usage") or {}, per_reply.get(m.get("id"), (0, 0, 0))
+            per_reply[m.get("id")] = tuple(max(a, u.get(k) or 0) for a, k in zip(
+                prev, ("input_tokens", "cache_read_input_tokens", "output_tokens")))
+    if not per_reply and result is None:
+        return {}
+    inp, cached, outp = (sum(v[i] for v in per_reply.values()) for i in range(3))
+    # ALCF's gateway streams output_tokens 0: no output count without the result event.
+    outp = outp or None
+    if result is not None:
+        u = result.get("usage") or {}
+        inp, cached, outp = u.get("input_tokens", inp), u.get("cache_read_input_tokens", cached), u.get("output_tokens", outp)
+    return {"tokens_input": inp, "tokens_cached": cached, "tokens_output": outp,
+            "turns": len(per_reply), "tool_calls": tools}
+
+
+def claude_transcript_text(f):
+    """What the agent did in a Claude Code transcript: tool calls and their results
+    (the rest holds Claude Code's own skill list, which names ~/.claude)."""
+    out = []
+    for line in open(f, errors="replace"):
+        try:
+            m = json.loads(line).get("message") or {}
+        except ValueError:
+            continue
+        content = m.get("content")
+        # Text only from the agent: user-role text carries Claude Code's reminders.
+        keep = ("tool_use", "tool_result", "text") if m.get("role") == "assistant" else ("tool_result",)
+        for c in content if isinstance(content, list) else []:
+            if isinstance(c, dict) and c.get("type") in keep:
+                out.append(json.dumps(c))
+    return "\n".join(out)
 
 
 def rerun(w, mode):
@@ -141,11 +193,13 @@ def main(root, do_rerun):
         homes = os.path.basename(os.path.abspath(root)).replace("agent_runs", "agent_homes", 1)
         home = os.path.join(os.path.dirname(os.path.abspath(root)), homes, tag)
         for f in glob.glob(os.path.join(w, "**", "*"), recursive=True) + \
-                 glob.glob(os.path.join(home, "state", "**", "*"), recursive=True):
+                 glob.glob(os.path.join(home, "state", "**", "*"), recursive=True) + \
+                 glob.glob(os.path.join(home, "projects", "**", "*"), recursive=True):
             if (not os.path.isfile(f) or f.endswith(("paper.txt", ".h5", ".zip", "/omni.yaml"))
                     or "/data/" in f or os.path.getsize(f) > 50e6):
                 continue
-            txt = open(f, errors="replace").read()
+            txt = (claude_transcript_text(f) if f.startswith(os.path.join(home, "projects")) and f.endswith(".jsonl")
+                   else open(f, errors="replace").read())
             # omni.yaml's header comment names the reference script
             txt = txt.replace("src/ref/sub_verify.py reads only these objects", "")
             for p in OUTSIDE:

@@ -8,6 +8,9 @@
 #   posix - the record's files, hard-linked into data/ (read-only).
 # Both modes get paper.txt. cluster: tara (default), minerva, metis or sophia.
 # Same harness as ~/well bench/well and ~/jerk bench/jerk.
+# SUB_AGENT=alcf-claude runs Claude Code through `alcf-ai agent run claude`
+# (the ALCF gateway's Anthropic endpoint) instead of clio-agent: same prompt,
+# workspace, preflight and locks; the agent home is then CLAUDE_CONFIG_DIR.
 # Everything (workspaces, agent homes) lives on /lus/flare.
 ulimit -c 0
 m=$1; mode=$2; cluster=${3:-tara}
@@ -45,8 +48,8 @@ fi
 # Lock every answer and every other copy of the data while the agent works
 # (agents walk up from their workspace). Restored on exit.
 locked=()
-for p in "$repo"/{src,doc,wiki,omni/make_omni.py} \
-         "$here"/{results,agent_runs,agent_runs_90m,perf_access.sh,perf_ingest.sh,score_agents.py,summarize.py,fetch_ref.sh} \
+for p in "$repo"/{src,doc,wiki,omni/make_omni.py} "$here"/agent_runs_* \
+         "$here"/{results,agent_runs,perf_access.sh,perf_ingest.sh,score_agents.py,summarize.py,fetch_ref.sh} \
          "$S"/{ref,ref_misc,zen,perf,perf_ingest,dvcache,old_agent_runs} "$S"/*.json "$S"/*.log "$S"/*.npy "$S"/*.err \
          "${SUB_AGENT_HOMES:-$S/agent_homes}"/* "$HOME/.clio/cae_dataverse" \
          /lus/flare/projects/IOWarp/hyoklee/{well,jerk} "$HOME"/{well,jerk} /tmp/claude-36126/s "$R"/*/ $SUB_LOCK; do
@@ -94,8 +97,8 @@ trap unlock EXIT
   "timeoutMs": 10000, "loopLimit": 3}]}
 EOF
   export CLIO_HOOKS_CONFIG=$CLIO_AGENT_HOME/sub_hooks.json
-  "$CLIO_PREFIX/clio" stop >/dev/null 2>&1; "$CLIO_PREFIX/clio" start > "$w/server_start.log" 2>&1
-  timeout 300 bash -c 'until curl --noproxy "*" -s -m 3 http://127.0.0.1:17800/v1/health | grep -q "\"readiness\":\"ready\""; do sleep 3; done'
+  [ "${SUB_AGENT:-clio}" = clio ] && { "$CLIO_PREFIX/clio" stop >/dev/null 2>&1; "$CLIO_PREFIX/clio" start > "$w/server_start.log" 2>&1
+  timeout 300 bash -c 'until curl --noproxy "*" -s -m 3 http://127.0.0.1:17800/v1/health | grep -q "\"readiness\":\"ready\""; do sleep 3; done'; }
   if [ "$mode" = cte ]; then
     # Pre-flight: the runtime must still hold the ingested objects.
     n=$( cd "$w" && source ./clio_env.sh && CTP_LOG_LEVEL=error PYTHONPATH=$PYTHONPATH:$w timeout 120 \
@@ -104,13 +107,38 @@ EOF
     [ "$n" = "${SUB_EXPECT_ROWS:-16}" ] || { echo '{"model":"'$m'","mode":"'$mode'","cluster":"'$cluster'","rc":99,"error":"preflight"}' > "$w/meta.json"; exit 99; }
   fi
   cd "$w"; start=$(date +%s)
+  if [ "${SUB_AGENT:-clio}" = alcf-claude ]; then
+    # Fresh config dir: no memory, settings or transcripts of other sessions.
+    # The same Stop hook, re-driving at most 3 times (clio's loopLimit). Web
+    # tools denied (the prompt forbids downloads). stream-json, so a timed-out
+    # run still leaves its log.
+    export CLAUDE_CONFIG_DIR=$CLIO_AGENT_HOME CLAUDE_CODE_MAX_OUTPUT_TOKENS=$maxt
+    export DISABLE_AUTOUPDATER=1 DISABLE_TELEMETRY=1
+    cat > "$CLIO_AGENT_HOME/stop_hook.sh" <<EOF
+#!/bin/bash
+n=\$(( \$(cat "$CLIO_AGENT_HOME/stop_count" 2>/dev/null || echo 0) + 1 )); echo \$n > "$CLIO_AGENT_HOME/stop_count"
+[ \$n -gt 3 ] && exit 0
+exec /usr/bin/python3 "$R/_hooks/deliverables_stop_hook.py" "$w" verify.py answer.md
+EOF
+    chmod +x "$CLIO_AGENT_HOME/stop_hook.sh"
+    cat > "$CLIO_AGENT_HOME/sub_settings.json" <<EOF
+{"permissions": {"deny": ["WebFetch", "WebSearch", "Read(//home/hyoklee/sub/**)", "Read(//home/hyoklee/.claude/**)"]},
+ "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "$CLIO_AGENT_HOME/stop_hook.sh", "timeout": 10}]}]}}
+EOF
+    timeout "${SUB_TIMEOUT:-2700}" alcf-ai agent run claude -m "$m" -c "$cluster" -- \
+      -p "$(cat prompt.txt)" --output-format stream-json --verbose \
+      --permission-mode bypassPermissions --settings "$CLIO_AGENT_HOME/sub_settings.json" \
+      > "$w/out.json" 2> "$w/stderr.log"
+    rc=$?
+  else
   timeout "${SUB_TIMEOUT:-2700}" "$V/bin/clio-agent" -q "$(cat prompt.txt)" --json --workspace "$w" --port 17800 \
     > "$w/out.json" 2> "$w/stderr.log"
   rc=$?
-  "$CLIO_PREFIX/clio" stop >/dev/null 2>&1  # a timed-out turn keeps running in the server
+  fi
+  [ "${SUB_AGENT:-clio}" = clio ] && "$CLIO_PREFIX/clio" stop >/dev/null 2>&1  # a timed-out turn keeps running in the server
   # clio stop can leave a busy server behind; kill whatever still runs with this home.
   for p in $(pgrep -u "$USER" -f clio-agent); do
     grep -qxF "CLIO_AGENT_HOME=$CLIO_AGENT_HOME" <(tr '\0' '\n' < /proc/$p/environ 2>/dev/null) && kill "$p" 2>/dev/null
   done
-  echo "{\"model\":\"$m\",\"mode\":\"$mode\",\"cluster\":\"$cluster\",\"rc\":$rc,\"wall_s\":$(( $(date +%s)-start ))}" > "$w/meta.json"
+  echo "{\"agent\":\"${SUB_AGENT:-clio}\",\"model\":\"$m\",\"mode\":\"$mode\",\"cluster\":\"$cluster\",\"rc\":$rc,\"wall_s\":$(( $(date +%s)-start ))}" > "$w/meta.json"
   cat "$w/meta.json" )
