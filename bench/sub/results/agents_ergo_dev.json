@@ -1,0 +1,89 @@
+{
+ "cte_minerva_ergo": {
+  "meta": {
+   "agent": "clio",
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 1376
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ },
+ "posix_minerva_ergo": {
+  "meta": {
+   "agent": "clio",
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 3103
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 0
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 869.95
+  }
+ }
+}

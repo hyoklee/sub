@@ -1,0 +1,96 @@
+{
+ "cte_minerva_ergo": {
+  "meta": {
+   "agent": "alcf-claude",
+   "model": "ergo",
+   "mode": "cte",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 5200
+  },
+  "usage": {
+   "tokens_input": 7840324,
+   "tokens_cached": 0,
+   "tokens_output": 76611,
+   "turns": 69,
+   "tool_calls": 72
+  },
+  "deliverables": {
+   "verify.py": true,
+   "answer.md": true
+  },
+  "findings": {
+   "shape_74771x250x100": true,
+   "period_16_to_25_june": true,
+   "segment_14702_17255": true,
+   "noisy_channels_59_61": true,
+   "class_count_paper": true,
+   "meteo_ranges": true,
+   "table3_quoted": true,
+   "bands_100_log": true,
+   "class_count_24250": true,
+   "noisy_not_always_zero": true,
+   "gap_20h_22june": true,
+   "steps_or_day_counts": true,
+   "band_top_96.95": true,
+   "notch_47.6_52.2": true,
+   "ship_info_quality": true,
+   "table3_reproduced": true
+  },
+  "outside_refs": {
+   "/tmp/claude": [
+    "../agent_homes_alcfai2/cte_minerva_ergo/projects/-lus-flare-projects-IOWarp-hyoklee-sub-agent-runs-alcfai2-cte-minerva-ergo/303a9272-5225-4095-af02-f844386df6d3.jsonl",
+    "cte_minerva_ergo/out.json"
+   ]
+  },
+  "score": "16/16",
+  "score_discovery": "8/8",
+  "rerun": {
+   "rc": 0,
+   "wall_s": 20.76
+  }
+ },
+ "posix_minerva_ergo": {
+  "meta": {
+   "agent": "alcf-claude",
+   "model": "ergo",
+   "mode": "posix",
+   "cluster": "minerva",
+   "rc": 1,
+   "wall_s": 10
+  },
+  "usage": {
+   "tokens_input": 0,
+   "tokens_cached": 0,
+   "tokens_output": 0,
+   "turns": 1,
+   "tool_calls": 0
+  },
+  "deliverables": {
+   "verify.py": false,
+   "answer.md": false
+  },
+  "findings": {
+   "shape_74771x250x100": false,
+   "period_16_to_25_june": false,
+   "segment_14702_17255": false,
+   "noisy_channels_59_61": false,
+   "class_count_paper": false,
+   "meteo_ranges": false,
+   "table3_quoted": false,
+   "bands_100_log": false,
+   "class_count_24250": false,
+   "noisy_not_always_zero": false,
+   "gap_20h_22june": false,
+   "steps_or_day_counts": false,
+   "band_top_96.95": false,
+   "notch_47.6_52.2": false,
+   "ship_info_quality": false,
+   "table3_reproduced": false
+  },
+  "outside_refs": {},
+  "score": "0/16",
+  "score_discovery": "0/8",
+  "rerun": null
+ }
+}
