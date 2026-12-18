@@ -102,9 +102,9 @@ def usage(w):
 
 
 def claude_usage(w):
-    """Claude Code stream-json (SUB_AGENT=alcf-claude): the result event's totals,
+    """Claude Code stream-json (SUB_AGENT=alcf-claude): the result events' totals,
     or, for a run cut off by the timeout, the sum over its assistant messages."""
-    tools, per_reply, result = 0, {}, None
+    tools, per_reply, results = 0, {}, []
     try:
         lines = open(os.path.join(w, "out.json"), errors="replace").read().splitlines()
     except OSError:
@@ -115,7 +115,8 @@ def claude_usage(w):
         except ValueError:
             continue
         if e.get("type") == "result":
-            result = e
+            # One result per turn: a Stop-hook re-drive adds another.
+            results.append(e)
         elif e.get("type") == "assistant":
             m = e.get("message") or {}
             tools += sum(1 for c in m.get("content") or [] if c.get("type") == "tool_use")
@@ -123,14 +124,14 @@ def claude_usage(w):
             u, prev = m.get("usage") or {}, per_reply.get(m.get("id"), (0, 0, 0))
             per_reply[m.get("id")] = tuple(max(a, u.get(k) or 0) for a, k in zip(
                 prev, ("input_tokens", "cache_read_input_tokens", "output_tokens")))
-    if not per_reply and result is None:
+    if not per_reply and not results:
         return {}
     inp, cached, outp = (sum(v[i] for v in per_reply.values()) for i in range(3))
     # ALCF's gateway streams output_tokens 0: no output count without the result event.
     outp = outp or None
-    if result is not None:
-        u = result.get("usage") or {}
-        inp, cached, outp = u.get("input_tokens", inp), u.get("cache_read_input_tokens", cached), u.get("output_tokens", outp)
+    if results:
+        inp, cached, outp = (sum((r.get("usage") or {}).get(k) or 0 for r in results)
+                             for k in ("input_tokens", "cache_read_input_tokens", "output_tokens"))
     return {"tokens_input": inp, "tokens_cached": cached, "tokens_output": outp,
             "turns": len(per_reply), "tool_calls": tools}
 
