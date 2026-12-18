@@ -13,6 +13,9 @@
 - Patched alcf-ai 0.23.0 locally (`ParameterSource` comparison broke
   `agent run claude`). Harness: `SUB_AGENT=alcf-claude`; scorer reads
   Claude Code's stream-json.
+- Opened iowarp/clio-agent#2430: send a step again when its reply spent
+  the whole output budget reasoning. alcf-ai has no public repository; the
+  bug report goes to its author by email.
 
 ## 2026-12-16 — Ergo re-run with a 131k output cap
 - All four runs score 0/16; two replies reasoned through the whole

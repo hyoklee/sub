@@ -277,7 +277,8 @@ mount-namespace sandbox was not possible.
 
 **Retry candidates:**
 - alcf-ai on files, when Ergo stays up;
-- clio-agent with a retry on an all-reasoning truncated reply;
+- clio-agent with a retry on an all-reasoning truncated reply
+  ([iowarp/clio-agent#2430](https://github.com/iowarp/clio-agent/pull/2430));
 - the 8 HTTP 503 runs;
 - Mistral-Large-3, once clio-agent's base prompt fits in 32k.
 
