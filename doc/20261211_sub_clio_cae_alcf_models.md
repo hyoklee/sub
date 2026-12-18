@@ -165,11 +165,48 @@ full 1M context and a 131,072-token output cap. All four score 0/16:
 - Ergo made 22–44 tool calls per run, about 2½ minutes per step;
 - two runs again had a reply that reasoned through the whole output cap.
 
-Neither the output cap nor a different client would fix this. Getting
+~~Neither the output cap nor a different client would fix this.~~
+Corrected in 5c: through Claude Code (alcf-ai) Ergo scored 16/16. Getting
 there exposed four clio-agent bugs (ALCF sign-in under globus-sdk 4, the
 token carry-over, the first-message retry and the SSE reconnect budget).
 They are fixed on the fork. Details:
 [../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
+
+### 5c. Addendum 2026-12-18: Ergo through alcf-ai, and the updated clio-agent
+
+Minerva only, 90 minutes per run, same prompts, workspace, preflight,
+Stop hook and locks.
+- **alcf-ai** (Claude Code through the gateway's Anthropic `messages`
+  endpoint, `alcf-ai agent run claude -m ergo -c minerva`):
+  **Ergo scored 16/16 (8/8 discovery) with clio-core**, its first score in
+  any run. `answer.md` was done 66 minutes in, after 72 tool calls (7.8M
+  input, 77k output tokens). Its `verify.py` re-runs in 21 s (the XGBoost
+  part runs with `--baseline`).
+  - Both alcf-ai attempts lost Ergo 80–85 minutes into the cte run: the
+    first ended on an HTTP 504 at 18:27, when all four Minerva models
+    stopped; the second on a 404 at 20:10. Each posix run then started
+    against a stopped model (404) and never ran. Files with alcf-ai is
+    still untested.
+- **clio-agent** (fork `develop` 2016ac4ef: upstream's unified auth plus
+  the fork's fixes): both runs 0/16. Each ended on a reply that reasoned
+  through the whole 131,072-token cap with no text (posix after 52 min,
+  with `verify.py`; cte after 23 min). clio-agent fails the turn on this
+  error although it marks it recoverable.
+
+**Why the clients differ.** Under Claude Code no Ergo reply exceeded
+~8.9k tokens (about 285 replies, none at the cap). Under clio-agent
+(OpenAI chat-completions path) 5 replies in 6 runs reasoned through the
+whole cap. The cause is not confirmed; the endpoint and request shape
+differ. One run per mode, so this is a tendency.
+
+alcf-ai 0.23.0 needed a local patch first: `agent run` compared Typer's
+vendored `ParameterSource` with Click's, so `agent run claude` always
+failed with "--provider-prefix is only supported for OpenCode and Codex".
+
+Tables: [../bench/sub/results/agents_alcfai2.md](../bench/sub/results/agents_alcfai2.md),
+[../bench/sub/results/agents_alcfai.md](../bench/sub/results/agents_alcfai.md),
+[../bench/sub/results/agents_ergo_dev.md](../bench/sub/results/agents_ergo_dev.md).
+Details: [../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
 
 Per-run tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
 Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).

@@ -1,5 +1,19 @@
 # Log (newest first)
 
+## 2026-12-18 — Ergo through alcf-ai and the updated clio-agent
+- **alcf-ai** (Claude Code, Minerva): the second attempt scored **16/16
+  (8/8)** with clio-core, Ergo's first score. Both attempts lost Ergo
+  80–85 min into the cte run (HTTP 504 at 18:27 on 2026-12-16, when all
+  Minerva models stopped; 404 at 20:10), so neither files run started.
+- **clio-agent** fork `develop` 2016ac4ef: both runs 0/16, each ended by
+  a reply that reasoned through the 131,072-token cap.
+- No Claude Code reply passed ~8.9k tokens; under clio-agent 5 replies
+  in 6 runs hit the cap. Corrected the 2026-12-16 claim that a different
+  client would not help.
+- Patched alcf-ai 0.23.0 locally (`ParameterSource` comparison broke
+  `agent run claude`). Harness: `SUB_AGENT=alcf-claude`; scorer reads
+  Claude Code's stream-json.
+
 ## 2026-12-16 — Ergo re-run with a 131k output cap
 - All four runs score 0/16; two replies reasoned through the whole
   131,072-token cap. Ergo makes 22–44 tool calls in 90 minutes.

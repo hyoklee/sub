@@ -206,8 +206,8 @@ All four score 0/16: none wrote `answer.md`.
   low/high made no visible difference (89, 312 and 100 tokens for none,
   low and high on a short question). The gateway lists no effort levels
   for Ergo, and clio-agent sends none on the ALCF (vLLM) path.
-- So the alcf-ai client would not help: it would configure the same
-  model with no effort setting.
+- ~~So the alcf-ai client would not help.~~ Wrong: through alcf-ai
+  (Claude Code) Ergo scored 16/16; see below.
 - **Leak check:** Ergo noticed the `omni.yaml` header comment naming
   `doc/sub_key_findings.md` and `src/ref/sub_verify.py`, and called them
   "likely hidden clues". They were locked, so it could not read them.
@@ -227,7 +227,57 @@ All four score 0/16: none wrote `answer.md`.
 | The harness lock took a locked setgid directory (mode 2000) for unlocked, recorded 2000 and left it locked | harness: compare permission bits only |
 | clio-core ingest hung twice (a lost task) | succeeded on a clean runtime restart; not fixed |
 
+## Ergo through alcf-ai, and the updated clio-agent (2026-12-16 to 2026-12-18)
+
+Minerva only, 90-minute cap, same prompts, workspace, preflight, Stop hook
+and locks. Run roots `agent_runs_alcfai`, `agent_runs_alcfai2` and
+`agent_runs_ergo_dev`.
+
+| run | client | end | tool calls | output tokens | deliverables | score |
+|---|---|---|---|---|---|---|
+| alcf-ai 1, clio-core | Claude Code | HTTP 504 at 80 min (Minerva's models stopped) | 54 | 62,551 | `verify.py` | 0/16 |
+| alcf-ai 1, files | Claude Code | HTTP 404 at start (Ergo stopped) | 0 | 0 | none | 0/16 |
+| alcf-ai 2, clio-core | Claude Code | HTTP 404 at 85 min, after `answer.md` (66 min) | 72 | 76,611 | both | **16/16 (8/8)** |
+| alcf-ai 2, files | Claude Code | HTTP 404 at start | 0 | 0 | none | 0/16 |
+| clio-agent, files | clio-agent 2016ac4ef | reply truncated at 131,072 tokens, 52 min | — | — | `verify.py` | 0/16 |
+| clio-agent, clio-core | clio-agent 2016ac4ef | reply truncated at 131,072 tokens, 23 min | — | — | none | 0/16 |
+
+clio-agent reports no token usage on the ALCF path, hence "—".
+
+**What this shows.**
+- **Ergo can do the task.** alcf-ai 2 with clio-core found every
+  reference finding and all 8 discoveries. It read everything through
+  `cte_read` (full `X`, 14.95 GB, in 15.2 s), and touched nothing outside
+  its workspace but its own Claude Code task output (the one "outside
+  ref", `/tmp/claude-…/tasks`) and the prompt's venv.
+- **The client matters for Ergo.** Under Claude Code (gateway `messages`
+  endpoint) the largest of about 285 replies was ~8.9k tokens. Under
+  clio-agent (chat completions) 5 replies in 6 runs reasoned through the
+  whole 131,072-token cap with no text, taking 4–12 minutes each; one of
+  them ends the run. The cause is not confirmed.
+- **clio-agent stops on that error** although it marks it recoverable.
+  Retrying the call would have let both runs continue; the files run had
+  just matched the NC=50 baseline (accuracy 88.86 vs 89.23).
+- **Minerva's Ergo is not stable for long runs:** it stopped twice, 80–85
+  minutes into a run (the first time all four Minerva models stopped).
+  So alcf-ai on files is still untested.
+- **alcf-ai 0.23.0 bug** (patched locally): `agent run` compares Typer's
+  vendored `ParameterSource` with Click's, so `agent run claude` always
+  fails with "--provider-prefix is only supported for OpenCode and Codex".
+  `_is_default_parameter` already handles this; using it fixes all three
+  checks.
+
+**Harness** ([run_agent_sub.sh](../bench/sub/run_agent_sub.sh)):
+`SUB_AGENT=alcf-claude` runs `alcf-ai agent run claude` with a fresh
+`CLAUDE_CONFIG_DIR` per run, web tools denied, the same Stop hook and
+`--output-format stream-json`. `rerun_timeouts.sh` takes
+`SUB_LOCK_EXTRA`; these runs also locked this repo's other Claude
+transcripts and memory. User namespaces are off on the login node, so a
+mount-namespace sandbox was not possible.
+
 **Retry candidates:**
+- alcf-ai on files, when Ergo stays up;
+- clio-agent with a retry on an all-reasoning truncated reply;
 - the 8 HTTP 503 runs;
 - Mistral-Large-3, once clio-agent's base prompt fits in 32k.
 
