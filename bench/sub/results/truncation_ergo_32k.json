@@ -1,0 +1,76 @@
+{
+ "cte_minerva_ergo": {
+  "lm_calls": 49,
+  "truncated_replies": 12,
+  "episodes": 6,
+  "recovered": 2,
+  "fatal": 4,
+  "resends": 8,
+  "minutes_in_truncated_replies": 9.6,
+  "sequence": [
+   [
+    1,
+    "recovered"
+   ],
+   [
+    2,
+    "fatal"
+   ],
+   [
+    2,
+    "recovered"
+   ],
+   [
+    3,
+    "fatal"
+   ],
+   [
+    3,
+    "fatal"
+   ],
+   [
+    1,
+    "fatal"
+   ]
+  ]
+ },
+ "posix_minerva_ergo": {
+  "lm_calls": 111,
+  "truncated_replies": 16,
+  "episodes": 7,
+  "recovered": 5,
+  "fatal": 2,
+  "resends": 14,
+  "minutes_in_truncated_replies": 12.7,
+  "sequence": [
+   [
+    2,
+    "recovered"
+   ],
+   [
+    3,
+    "fatal"
+   ],
+   [
+    2,
+    "recovered"
+   ],
+   [
+    2,
+    "recovered"
+   ],
+   [
+    2,
+    "recovered"
+   ],
+   [
+    2,
+    "recovered"
+   ],
+   [
+    3,
+    "fatal"
+   ]
+  ]
+ }
+}

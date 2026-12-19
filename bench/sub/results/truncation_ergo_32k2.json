@@ -1,0 +1,41 @@
+{
+ "cte_minerva_ergo": {
+  "lm_calls": 45,
+  "truncated_replies": 15,
+  "episodes": 7,
+  "recovered": 3,
+  "fatal": 4,
+  "resends": 11,
+  "minutes_in_truncated_replies": 13.1,
+  "sequence": [
+   [
+    1,
+    "recovered"
+   ],
+   [
+    1,
+    "recovered"
+   ],
+   [
+    3,
+    "fatal"
+   ],
+   [
+    3,
+    "fatal"
+   ],
+   [
+    1,
+    "recovered"
+   ],
+   [
+    3,
+    "fatal"
+   ],
+   [
+    3,
+    "fatal"
+   ]
+  ]
+ }
+}
