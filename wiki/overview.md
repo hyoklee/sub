@@ -71,8 +71,10 @@
   (about 2½ minutes per step) and still prone to replies that are all
   reasoning.
   Through alcf-ai (Claude Code) on Minerva, Ergo scored **16/16 (8/8)**
-  with clio-core; its replies stayed under 9k tokens. With the updated
-  clio-agent it still ends on an all-reasoning reply. See
+  with clio-core; its replies stayed under 9k tokens. Under clio-agent,
+  with a retry for all-reasoning replies (PR #2430) and a 32k output cap,
+  it scored **15/16 (7/8)** from the files; its clio-core runs still ran
+  out of retries. See
   [concept-alcf-models.md](concept-alcf-models.md).
 - The harness is described in
   [concept-clio-agent-harness.md](concept-clio-agent-harness.md).

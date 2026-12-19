@@ -247,6 +247,48 @@ Tables: [../bench/sub/results/agents_ergo_retry.md](../bench/sub/results/agents_
 [../bench/sub/results/truncation_ergo_dev.json](../bench/sub/results/truncation_ergo_dev.json),
 [../bench/sub/results/truncation_ergo.json](../bench/sub/results/truncation_ergo.json).
 
+### 5e. Addendum 2026-12-19: the retry with a 32k output cap
+
+Same setup as 5d (clio-agent fork `develop` + the #2430 retry), with the
+per-call output cap lowered from 131,072 to 32,768 tokens
+(`SUB_MAX_TOKENS=32768`; `meta.json` now records the cap and context).
+
+| run | output cap | LM calls | capped replies | episodes | saved by a resend | budget ran out | minutes in capped replies | end | score |
+|---|---|---|---|---|---|---|---|---|---|
+| files | 131,072 | 58 | 17 | 8 | 4 | 4 | 65.4 | truncated, 85 min | 0/16 |
+| clio-core | 131,072 | 76 | 11 | 7 | 6 | 1 | 42.8 | 90-minute cap | 0/16 |
+| files | 32,768 | 111 | 16 | 7 | 5 | 2 | 12.7 | `answer.md` at 64 min, then truncated at 66 min | **15/16 (7/8)** |
+| clio-core | 32,768 | 49 | 12 | 6 | 2 | 2 (+ 2 turns failed by the notice bug) | 9.6 | turn failed at 22 min (notice timeout) | 0/16 |
+| clio-core, re-run with the notice fix | 32,768 | 45 | 15 | 7 | 3 | 4 | 13.1 | truncated, 23 min (Stop hook capped) | 0/16 |
+
+- **Ergo scored 15/16 (7/8 discovery) on files.** This is its first score
+  through clio-agent. `answer.md` came at 64 minutes, and its `verify.py`
+  re-runs in 847 s. It found every reference finding and 7 of the 8
+  discoveries. It missed only `table3_reproduced`: it called Table 3 "not
+  reproduced exactly", although accuracy and F1 were within 0.45 points.
+  It read `X` in 82–92 s.
+- **Why the smaller cap helps:** a capped reply now costs about 1 minute,
+  not 3.8. The resend can then afford to try again: capped replies took
+  13 of the 66 minutes, against 65 of 85 at the 131k cap.
+- **clio-core did not finish.** Each run lost four turns within 23
+  minutes, and the run ends after the Stop hook's 3 re-drives. In the
+  re-run, all four were episodes where the reply and both resends were
+  capped. In the first run, two were such episodes and two were the
+  notice bug below.
+- **A bug in the retry**, found by the first clio-core run: the retry's
+  notice to the person waited up to 10 s for the live stream. That stream
+  was still busy with the discarded reply's reasoning, so the wait timed
+  out and failed the turn. Fixed on the PR branch (241b544b9: catch and
+  log, as the stall notice already did). In the re-run the guard fired
+  once and the turn went on.
+- One run per configuration, so the files-vs-clio-core difference here
+  is not a finding about clio-core.
+
+Tables: [../bench/sub/results/agents_ergo_32k.md](../bench/sub/results/agents_ergo_32k.md),
+[../bench/sub/results/agents_ergo_32k2.md](../bench/sub/results/agents_ergo_32k2.md),
+[../bench/sub/results/truncation_ergo_32k.json](../bench/sub/results/truncation_ergo_32k.json),
+[../bench/sub/results/truncation_ergo_32k2.json](../bench/sub/results/truncation_ergo_32k2.json).
+
 Per-run tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
 Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).
 Wiki: [../wiki/concept-clio-core-performance.md](../wiki/concept-clio-core-performance.md),

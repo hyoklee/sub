@@ -322,4 +322,40 @@ including the rotated `.zst` files.
 - The one "outside ref" in the clio-core run is a false positive: the
   logger name `clio_agent.providers.claude_code_cancel` matches `\.claude`.
 
+## The retry with a 32k output cap (2026-12-19)
+
+Same as above with `SUB_MAX_TOKENS=32768`. Run roots `agent_runs_ergo_32k`
+and `agent_runs_ergo_32k2` (the clio-core re-run).
+
+| run | output cap | LM calls | capped replies | episodes | saved by a resend | budget ran out | minutes in capped replies | end | score |
+|---|---|---|---|---|---|---|---|---|---|
+| files | 131,072 | 58 | 17 | 8 | 4 | 4 | 65.4 | truncated, 85 min | 0/16 |
+| clio-core | 131,072 | 76 | 11 | 7 | 6 | 1 | 42.8 | 90-minute cap | 0/16 |
+| files | 32,768 | 111 | 16 | 7 | 5 | 2 | 12.7 | `answer.md` at 64 min, then truncated at 66 min | **15/16 (7/8)** |
+| clio-core | 32,768 | 49 | 12 | 6 | 2 | 2 (+ 2 turns failed by the notice bug) | 9.6 | turn failed at 22 min (notice timeout) | 0/16 |
+| clio-core, re-run with the notice fix | 32,768 | 45 | 15 | 7 | 3 | 4 | 13.1 | truncated, 23 min (Stop hook capped) | 0/16 |
+
+**What this shows.**
+- **With the retry and a 32k cap, Ergo scores under clio-agent: 15/16
+  (7/8) from the files.** It found every reference finding. It missed
+  `table3_reproduced`: it reported Table 3 as not exactly reproduced
+  (accuracy and F1 within 0.45 points, MAE 30–49 m lower).
+- **The cap sets the price of each failure.** At 32k a capped reply takes
+  about 1 minute, so most episodes cost a minute or two and end in a
+  usable reply.
+- **The resend budget (2) is the limit now.** The clio-core re-run ran out
+  of it 4 times within 23 minutes. Each time the turn failed, and the Stop
+  hook re-drives only 3 times. A larger `CLIO_LM_TRANSIENT_RETRIES` is
+  the next thing to try.
+- **Retry-notice bug, fixed:** `post_model_notice` → `after_live_chunks`
+  waits 10 s for the live-chunk loop. That loop was still flushing the
+  discarded reply's reasoning deltas (the event bus dropped over 2,000),
+  so the `TimeoutError` failed the turn (twice in the first clio-core run).
+  Now caught and logged (PR #2430,
+  241b544b9). The connection-retry notice in the same module has the same
+  unguarded call.
+- Outside refs: the clio-core re-run's one hit is a `PATH` value in a tool
+  result that contains `~/.claude/rm-guard` (inherited from the launching
+  shell), not a read.
+
 Related: [concept-clio-core-performance.md](concept-clio-core-performance.md).

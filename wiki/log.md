@@ -1,5 +1,16 @@
 # Log (newest first)
 
+## 2026-12-19 — Ergo under clio-agent with a 32k cap: 15/16
+- With the #2430 retry and `SUB_MAX_TOKENS=32768`, Ergo scored **15/16
+  (7/8)** from the files, its first clio-agent score; `answer.md` at 64
+  min. Capped replies cost ~1 min each instead of ~3.8.
+- clio-core: 0/16 twice, each run ending within 23 minutes after four
+  failed turns. In the re-run, all four were the 2-resend budget running
+  out.
+- Found and fixed a bug in the retry: its notice could time out and fail
+  the turn (PR #2430, 241b544b9).
+- The harness records `max_tokens` and `context` in `meta.json`.
+
 ## 2026-12-19 — clio-agent truncation retry on Ergo
 - clio-agent fork `develop` + the iowarp/clio-agent#2430 fix, Minerva:
   both runs 0/16, no deliverables (files ended at 85 min after the Stop
