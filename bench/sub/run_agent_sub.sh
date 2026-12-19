@@ -140,5 +140,5 @@ EOF
   for p in $(pgrep -u "$USER" -f clio-agent); do
     grep -qxF "CLIO_AGENT_HOME=$CLIO_AGENT_HOME" <(tr '\0' '\n' < /proc/$p/environ 2>/dev/null) && kill "$p" 2>/dev/null
   done
-  echo "{\"agent\":\"${SUB_AGENT:-clio}\",\"model\":\"$m\",\"mode\":\"$mode\",\"cluster\":\"$cluster\",\"rc\":$rc,\"wall_s\":$(( $(date +%s)-start ))}" > "$w/meta.json"
+  echo "{\"agent\":\"${SUB_AGENT:-clio}\",\"model\":\"$m\",\"mode\":\"$mode\",\"cluster\":\"$cluster\",\"rc\":$rc,\"wall_s\":$(( $(date +%s)-start )),\"max_tokens\":$maxt,\"context\":$ctx}" > "$w/meta.json"
   cat "$w/meta.json" )
