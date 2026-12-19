@@ -1,0 +1,62 @@
+{
+ "cte_minerva_ergo": {
+  "lm_calls": 37,
+  "truncated_replies": 1,
+  "episodes": 1,
+  "recovered": 0,
+  "fatal": 1,
+  "resends": 0,
+  "minutes_in_truncated_replies": 12.4,
+  "sequence": [
+   [
+    1,
+    "fatal"
+   ]
+  ]
+ },
+ "cte_minerva_ergo.old.1797394185": {
+  "lm_calls": 0,
+  "truncated_replies": 0,
+  "episodes": 0,
+  "recovered": 0,
+  "fatal": 0,
+  "resends": 0,
+  "minutes_in_truncated_replies": 0.0,
+  "sequence": []
+ },
+ "cte_tara_ergo": {
+  "lm_calls": 37,
+  "truncated_replies": 0,
+  "episodes": 0,
+  "recovered": 0,
+  "fatal": 0,
+  "resends": 0,
+  "minutes_in_truncated_replies": 0.0,
+  "sequence": []
+ },
+ "posix_minerva_ergo": {
+  "lm_calls": 39,
+  "truncated_replies": 0,
+  "episodes": 0,
+  "recovered": 0,
+  "fatal": 0,
+  "resends": 0,
+  "minutes_in_truncated_replies": 0.0,
+  "sequence": []
+ },
+ "posix_tara_ergo": {
+  "lm_calls": 22,
+  "truncated_replies": 1,
+  "episodes": 1,
+  "recovered": 0,
+  "fatal": 1,
+  "resends": 0,
+  "minutes_in_truncated_replies": 25.0,
+  "sequence": [
+   [
+    1,
+    "fatal"
+   ]
+  ]
+ }
+}
