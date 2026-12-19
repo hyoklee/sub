@@ -252,9 +252,10 @@ clio-agent reports no token usage on the ALCF path, hence "—".
   ref", `/tmp/claude-…/tasks`) and the prompt's venv.
 - **The client matters for Ergo.** Under Claude Code (gateway `messages`
   endpoint) the largest of about 285 replies was ~8.9k tokens. Under
-  clio-agent (chat completions) 5 replies in 6 runs reasoned through the
-  whole 131,072-token cap with no text, taking 4–12 minutes each; one of
-  them ends the run. The cause is not confirmed.
+  clio-agent (chat completions) 10 replies in 6 runs reasoned through the
+  whole 131,072-token cap with no text, taking 4–25 minutes each. Each
+  failed its turn, and the Stop hook re-drove it. The cause is not
+  confirmed. (First counted as 5, missing the rotated `.zst` traces.)
 - **clio-agent stops on that error** although it marks it recoverable.
   Retrying the call would have let both runs continue; the files run had
   just matched the NC=50 baseline (accuracy 88.86 vs 89.23).
@@ -277,9 +278,48 @@ mount-namespace sandbox was not possible.
 
 **Retry candidates:**
 - alcf-ai on files, when Ergo stays up;
-- clio-agent with a retry on an all-reasoning truncated reply
-  ([iowarp/clio-agent#2430](https://github.com/iowarp/clio-agent/pull/2430));
+- ~~clio-agent with a retry on an all-reasoning truncated reply
+  ([iowarp/clio-agent#2430](https://github.com/iowarp/clio-agent/pull/2430))~~:
+  done, 0/16 (next section);
 - the 8 HTTP 503 runs;
 - Mistral-Large-3, once clio-agent's base prompt fits in 32k.
+
+## clio-agent with the truncation retry (2026-12-19)
+
+Fork `develop` 2016ac4ef plus the
+[iowarp/clio-agent#2430](https://github.com/iowarp/clio-agent/pull/2430)
+fix (branch `sub/ergo-retry`). When a reply reasons through the whole
+output budget with no text and no tool call, the fix sends the step again,
+up to 2 times. Minerva, 90-minute cap, run root `agent_runs_ergo_retry`.
+[../bench/sub/truncation_episodes.py](../bench/sub/truncation_episodes.py)
+counts the episodes (consecutive capped replies) from the semantic traces,
+including the rotated `.zst` files.
+
+| run | LM calls | capped replies | episodes | saved by a resend | budget ran out | minutes in capped replies | end | score |
+|---|---|---|---|---|---|---|---|---|
+| before, files | 48 | 4 | 4 | — | 4 | 20.3 | truncated, 52 min | 0/16 |
+| before, clio-core | 29 | 4 | 4 | — | 4 | 17.1 | truncated, 23 min | 0/16 |
+| with fix, files | 58 | 17 | 8 | 4 | 4 | 65.4 | truncated, 85 min (Stop hook capped) | 0/16 |
+| with fix, clio-core | 76 | 11 | 7 | 6 | 1 | 42.8 | 90-minute cap | 0/16 |
+
+**What this shows.**
+- **The fix works:** 10 of 15 episodes recovered after one or two resends
+  (23 resends, 10 recoveries). Each would have failed the turn before.
+- **It is not enough for Ergo.** Capped replies came far more often in
+  these runs (28 in 134 calls, against 8 in 77), at ~3.8 min each. They
+  took 65 of the files run's 85 minutes and 43 of the clio-core run's 90.
+  Neither run wrote `verify.py` or `answer.md`.
+- The higher rate is from one run per mode, so it may be load or chance.
+  The resend re-sends the same request.
+- So under clio-agent's chat-completions path the limit is Ergo's
+  reasoning length. Claude Code (≤ ~8.9k per reply) remains the only
+  client that got Ergo to a score. A smaller per-call output cap would
+  make failures cheaper but would also cut off the long replies that did
+  end in a tool call (up to 111k tokens).
+- The audit record `lm.truncation.retry` goes to the stream-audit log,
+  which these runs did not enable; the retries show as consecutive
+  `lm.call` events in the semantic trace.
+- The one "outside ref" in the clio-core run is a false positive: the
+  logger name `clio_agent.providers.claude_code_cancel` matches `\.claude`.
 
 Related: [concept-clio-core-performance.md](concept-clio-core-performance.md).

@@ -1,5 +1,16 @@
 # Log (newest first)
 
+## 2026-12-19 — clio-agent truncation retry on Ergo
+- clio-agent fork `develop` + the iowarp/clio-agent#2430 fix, Minerva:
+  both runs 0/16, no deliverables (files ended at 85 min after the Stop
+  hook's last re-drive; clio-core hit the 90-minute cap).
+- The resend rescued 10 of 15 truncation episodes, but Ergo hit the
+  131,072-token cap 28 times in 134 calls (~3.8 min each), using 65 and
+  43 of the 90 minutes.
+- New `bench/sub/truncation_episodes.py`. It reads the rotated `.zst`
+  traces too, and corrects the earlier count to 10 capped replies in 6
+  runs (was 5).
+
 ## 2026-12-18 — Ergo through alcf-ai and the updated clio-agent
 - **alcf-ai** (Claude Code, Minerva): the second attempt scored **16/16
   (8/8)** with clio-core, Ergo's first score. Both attempts lost Ergo
@@ -7,8 +18,8 @@
   Minerva models stopped; 404 at 20:10), so neither files run started.
 - **clio-agent** fork `develop` 2016ac4ef: both runs 0/16, each ended by
   a reply that reasoned through the 131,072-token cap.
-- No Claude Code reply passed ~8.9k tokens; under clio-agent 5 replies
-  in 6 runs hit the cap. Corrected the 2026-12-16 claim that a different
+- No Claude Code reply passed ~8.9k tokens; under clio-agent 10 replies
+  in 6 runs hit the cap (first counted as 5; see 2026-12-19). Corrected the 2026-12-16 claim that a different
   client would not help.
 - Patched alcf-ai 0.23.0 locally (`ParameterSource` comparison broke
   `agent run claude`). Harness: `SUB_AGENT=alcf-claude`; scorer reads

@@ -195,8 +195,10 @@ Stop hook and locks.
 
 **Why the clients differ.** Under Claude Code no Ergo reply exceeded
 ~8.9k tokens (about 285 replies, none at the cap). Under clio-agent
-(OpenAI chat-completions path) 5 replies in 6 runs reasoned through the
-whole cap. The cause is not confirmed; the endpoint and request shape
+(OpenAI chat-completions path) 10 replies in 6 runs reasoned through the
+whole cap (first counted as 5: the count missed the rotated `.zst` trace
+files; recounted with
+[../bench/sub/truncation_episodes.py](../bench/sub/truncation_episodes.py)). The cause is not confirmed; the endpoint and request shape
 differ. One run per mode, so this is a tendency.
 
 alcf-ai 0.23.0 needed a local patch first: `agent run` compared Typer's
@@ -207,6 +209,43 @@ Tables: [../bench/sub/results/agents_alcfai2.md](../bench/sub/results/agents_alc
 [../bench/sub/results/agents_alcfai.md](../bench/sub/results/agents_alcfai.md),
 [../bench/sub/results/agents_ergo_dev.md](../bench/sub/results/agents_ergo_dev.md).
 Details: [../wiki/concept-alcf-models.md](../wiki/concept-alcf-models.md).
+
+### 5d. Addendum 2026-12-19: clio-agent with the truncation retry
+
+Same Minerva setup as 5c, with clio-agent fork `develop` 2016ac4ef plus
+the fix from iowarp/clio-agent#2430. When a reply spends the whole output
+budget on reasoning, the fix sends the step again, up to
+`CLIO_LM_TRANSIENT_RETRIES` (2) times. **Both runs still score 0/16 with
+no deliverables.** posix ended at 85 min, when the Stop hook's third
+re-drive also failed; cte hit the 90-minute cap.
+
+| run | LM calls | replies at the cap | episodes | saved by a resend | budget ran out | minutes in capped replies |
+|---|---|---|---|---|---|---|
+| before the fix, files (5c) | 48 | 4 | 4 | — | 4 | 20.3 |
+| before the fix, clio-core (5c) | 29 | 4 | 4 | — | 4 | 17.1 |
+| with the fix, files | 58 | 17 | 8 | 4 | 4 | 65.4 |
+| with the fix, clio-core | 76 | 11 | 7 | 6 | 1 | 42.8 |
+
+An episode is a run of consecutive capped replies.
+- **The retry works as designed.** 10 of 15 episodes ended in a usable
+  reply after one or two resends. Each of these would have failed the
+  turn before. 23 resends gave 10 recoveries.
+- **It does not make Ergo finish.** These runs hit the cap much more often
+  than before (28 capped replies in 134 calls, against 8 in 77). Each
+  capped reply takes about 3.8 minutes (210–273 s). They took 65 of
+  posix's 85 minutes and 43 of cte's 90.
+- One run per mode at a busy time, so the higher rate may be load or
+  chance. The retry has no visible way to cause it: it re-sends the same
+  request.
+- Takeaway: on the chat-completions path, Ergo's long reasoning, not the
+  error handling, is what stops it. A smaller per-call output cap would
+  make each capped reply cheaper. It would also cut off the few long
+  replies that did produce tool calls (up to 111k tokens in cte).
+
+Tables: [../bench/sub/results/agents_ergo_retry.md](../bench/sub/results/agents_ergo_retry.md),
+[../bench/sub/results/truncation_ergo_retry.json](../bench/sub/results/truncation_ergo_retry.json),
+[../bench/sub/results/truncation_ergo_dev.json](../bench/sub/results/truncation_ergo_dev.json),
+[../bench/sub/results/truncation_ergo.json](../bench/sub/results/truncation_ergo.json).
 
 Per-run tables: [../bench/sub/results/agents.md](../bench/sub/results/agents.md).
 Deliverables: [../bench/sub/agent_runs/](../bench/sub/agent_runs/).
